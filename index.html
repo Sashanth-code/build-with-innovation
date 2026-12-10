@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Wishcraft Mobile — Greeting Card, Wish &amp; Video Maker</title>
-<meta name="description" content="Create personal greeting wishes, custom cards, animated videos, and looping GIFs with Wishcraft. Blend tones, customize fonts and patterns, and share in one tap.">
+<meta name="description" content="Create personal greeting wishes, custom caards, animated videos, and looping GIFs with Wishcraft. Blend tones, customize fonts and patterns, and share in one tap.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wishcraft — Greeting Card, Wish &amp; Video Maker">
 <meta property="og:description" content="Write personal wishes that sound like you, not a template. Style custom cards, animated videos, and GIFs with music and direct canvas editing.">
@@ -22,7 +22,6 @@
   --tag:#dcf3df;--tagink:#1f6b3a;--badge:#fde68a;--badgeink:#6b4a00;
   --chip:#2b1a13;--chipink:#ffffff;--g1:rgba(255,154,77,.22);
   color-scheme:light;box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme=light]){
@@ -679,10 +678,28 @@ body {
   padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
 }
 .top, .intro, .wc-studio-stage, footer {
+  width: 100%;
   max-width: 560px;
   margin-left: auto;
   margin-right: auto;
 }
+#wishRightCol, #wishesPane, #maker, .mk, .stage-col, .stage, .cv-wrap,
+.ctl, .ctl-top-fmt, .tab-pane, .sub-box, .mh, .mh > div,
+.inv-editor-pane, .inv-preview-pane, #invDetailsPane, #invDesignPane, .panel,
+.wish, .plat, .own, .rg, .contrast-box, .inv-live-bar, .stage-bar {
+  min-width: 0;
+  max-width: 100%;
+}
+.wt { overflow-wrap: anywhere; }
+select.in, input.in, textarea.in { max-width: 100%; min-width: 0; }
+input[type="range"] { min-width: 0; width: 100%; }
+.inv-scroll-grid, .inv-tpls, .inv-font-targets {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+@media (max-width: 360px) {
+  .inv-tpls { grid-template-columns: minmax(0, 1fr); }
+}
+#invDesignPane.panel { padding: 16px 14px !important; }
 .top {
   position: sticky;
   top: 0;
@@ -720,9 +737,10 @@ body {
 
 /* Single-column mobile app layout */
 .wrap, #invitationSection {
-  grid-template-columns: 1fr !important;
+  grid-template-columns: minmax(0, 1fr) !important;
   gap: 14px;
   padding: 0 12px 24px;
+  width: 100%;
   max-width: 560px;
 }
 .panel, .mk {
@@ -754,6 +772,9 @@ textarea.in { min-height: 84px; }
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding-bottom: 4px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 .studio-tabs::-webkit-scrollbar,
 #quickThemes::-webkit-scrollbar,
@@ -763,7 +784,7 @@ textarea.in { min-height: 84px; }
 #quickThemes button, #invPairings button, .dl-group button { flex: 0 0 auto; white-space: nowrap; }
 
 /* Mobile Canvas Stage */
-.maker { grid-template-columns: 1fr !important; gap: 14px; }
+.maker { grid-template-columns: minmax(0, 1fr) !important; gap: 14px; width: 100%; }
 .stage { padding: 12px; border-radius: 18px; min-height: 220px; }
 #cv, #invCv, .inv-preview-pane #invCv {
   max-height: min(46vh, 420px) !important;
@@ -8424,6 +8445,7 @@ window.addEventListener("DOMContentLoaded", () => { init(); initInvitationStudio
       ensureFontLoaded(invSt.bFont).then(() => renderInvitation());
       renderInvitation();
     }
+    requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
