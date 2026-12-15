@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Wishcraft Mobile — Greeting Card, Wish &amp; Video Maker</title>
-<meta name="description" content="Create personal greeting wishes, custom caards, animated videos, and looping GIFs with Wishcraft. Blend tones, customize fonts and patterns, and share in one tap.">
+<title>Wishcraft — Greeting Card, Wish &amp; Video Maker</title>
+<meta name="description" content="Create personal greeting wishes, custom cards, animated videos, and looping GIFs with Wishcraft. Blend tones, customize fonts and patterns, and share in one tap.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wishcraft — Greeting Card, Wish &amp; Video Maker">
 <meta property="og:description" content="Write personal wishes that sound like you, not a template. Style custom cards, animated videos, and GIFs with music and direct canvas editing.">
@@ -14,14 +14,18 @@
 <link id="faviconLink" rel="icon" type="image/jpeg" href="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Fraunces:ital,wght@0,600;0,700;1,600&family=Pacifico&display=swap">
 <style>
 :root{
   --bg:#fdf3ea;--panel:#fff9f3;--card:#ffffff;--ink:#2b1a13;--mute:#8a7568;
   --line:#f1e2d3;--soft:#f7e6d4;--stage:#f5e9dc;--coral:#f2603a;--amber:#ff9a4d;
   --tag:#dcf3df;--tagink:#1f6b3a;--badge:#fde68a;--badgeink:#6b4a00;
   --chip:#2b1a13;--chipink:#ffffff;--g1:rgba(255,154,77,.22);
+  --duration-quick:150ms;--duration-smooth:420ms;--duration-slow:620ms;
+  --ease-smooth-out:cubic-bezier(.22,1,.36,1);
+  --distance-sm:8px;--distance-md:18px;--distance-lg:28px;--blur-small:4px;
   color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme=light]){
@@ -235,10 +239,17 @@ textarea.in{resize:vertical;min-height:92px}
 .export-status{font-size:12.5px;color:var(--coral);font-weight:600;min-height:18px}
 .export-status:empty{display:none}
 
+/* Accessibility helpers: skip link, focus target, grouped controls, SR-only text */
+.wc-skip-link{position:fixed;left:12px;top:-70px;z-index:10000;padding:10px 14px;border-radius:10px;background:var(--chip);color:var(--chipink);font-weight:700;text-decoration:none;transition:top var(--duration-quick,150ms) var(--ease-smooth-out,ease)}
+.wc-skip-link:focus{top:12px;outline:2px solid var(--coral);outline-offset:2px}
+.wc-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.stage-actions fieldset{border:0;margin:0;padding:0;display:inline-flex;align-items:center;gap:5px}
+.inv-title{font:600 clamp(34px,4.5vw,44px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.01em}
+
 /* Tabbed Controls Column */
 .ctl{display:flex;flex-direction:column;gap:12px}
 .ctl-top-fmt{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px}
-.ctl-top-fmt h5{margin:0 0 8px}
+.ctl-top-fmt h3,.ctl-top-fmt h5{margin:0 0 8px}
 .studio-tabs{display:flex;flex-wrap:wrap;gap:6px;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:6px}
 .studio-tab{flex:1;min-width:58px;border:0;background:transparent;border-radius:12px;padding:8px 6px;font-size:12px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .15s}
 .studio-tab span.ico{font-size:15px;line-height:1.1}
@@ -665,260 +676,10 @@ footer{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,32px) 44px;tex
   }
 }
 
-
-/* =========================================================================
-   WISHCRAFT MOBILE EDITION — Touch-First App Layout
-   ========================================================================= */
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-body {
-  min-height: 100dvh;
-  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-}
-button, a, input, select, textarea, .studio-tab, .chip, .sw, .inv-tpl {
-  touch-action: manipulation;
-}
-#cv, #invCv, #wcFsCanvas {
-  touch-action: none;
-}
-.wc-fs-overlay {
-  height: 100dvh;
-  overscroll-behavior: contain;
-}
-.top, .intro, .wc-studio-stage, footer {
-  width: 100%;
-  max-width: 560px;
-  margin-left: auto;
-  margin-right: auto;
-}
-.wc-studio-stage, .wrap, #invitationSection, .panel, .mk, .tab-pane {
-  overflow-x: clip;
-}
-#wishRightCol, #wishesPane, #maker, .mk, .stage-col, .stage, .cv-wrap,
-.ctl, .ctl-top-fmt, .tab-pane, .sub-box, .mh, .mh > div,
-.inv-editor-pane, .inv-preview-pane, #invDetailsPane, #invDesignPane, .panel,
-.wish, .plat, .own, .rg, .contrast-box, .inv-live-bar, .stage-bar {
-  min-width: 0;
-  max-width: 100%;
-}
-.wt { overflow-wrap: anywhere; }
-select.in, input.in, textarea.in { max-width: 100%; min-width: 0; }
-input[type="range"] { min-width: 0; width: 100%; }
-.inv-scroll-grid, .inv-tpls, .inv-font-targets {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
-@media (max-width: 359px) {
-  .inv-tpls { grid-template-columns: minmax(0, 1fr); }
-}
-#invDesignPane.panel { padding: 16px 14px !important; }
-.top {
-  position: sticky;
-  top: 0;
-  z-index: 60;
-  padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
-}
-.brand { font-size: 20px; gap: 9px; }
-.brand-logo { width: 36px; height: 36px; border-radius: 11px; }
-.top-sub { display: none !important; }
-.theme button { padding: 6px 11px; font-size: 12.5px; min-height: 36px; }
-
-/* Hide desktop sectionNav; use fixed bottom app bar */
-#sectionNav { display: none !important; }
-
-/* Mobile Intro Banner */
-.intro { margin: 10px auto 12px; padding: 0 12px; }
-.ib {
-  grid-template-columns: 1fr !important;
-  gap: 14px;
-  padding: 18px 16px;
-  border-radius: 22px;
-}
-.ib h2 { font-size: 23px; }
-.ib p { font-size: 13.5px; margin: 8px 0 14px; }
-.ib .go { width: 100%; text-align: center; }
-.feat { gap: 8px; }
-.feat div { padding: 10px 12px; border-radius: 14px; gap: 10px; }
-.feat i { font-size: 18px; }
-.feat b { font-size: 13.5px; }
-.feat span { font-size: 12.5px; }
-
-/* Single-column mobile app layout */
-.wrap, #invitationSection {
-  grid-template-columns: minmax(0, 1fr) !important;
-  gap: 14px;
-  padding: 0 12px 24px;
-  width: 100%;
-  max-width: 560px;
-}
-.panel, .mk {
-  border-radius: 22px;
-  padding: 18px 15px;
-}
-h1 { font-size: 29px; margin-bottom: 8px; }
-h2 { font-size: 21px; }
-.lead { font-size: 13.5px; margin-bottom: 14px; }
-
-/* Prevent iOS Safari auto-zoom on form focus (16px floor) */
-.in, input[type="text"], input[type="url"], input[type="date"], input[type="password"], select, textarea {
-  font-size: 16px !important;
-  min-height: 44px;
-}
-textarea.in { min-height: 84px; }
-
-/* Touch-friendly tap targets */
-.chip, .btn, .go, .seg button, .studio-tab, #invEditorMode button, .inv-tpl {
-  min-height: 42px;
-}
-.stk-btn { width: 44px; height: 44px; font-size: 22px; }
-.sw { width: 42px; height: 42px; }
-
-/* Wrapped, fully-fitted mobile option bars (zero right-side clipping) */
-.studio-tabs, #quickThemes, #invPairings, .dl-group {
-  flex-wrap: wrap !important;
-  overflow-x: visible !important;
-  gap: 6px;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-.studio-tabs {
-  padding: 5px;
-}
-.studio-tab {
-  flex: 1 1 calc(33.333% - 6px);
-  min-width: 0;
-  padding: 7px 6px;
-  min-height: 38px;
-  font-size: 12px;
-  justify-content: center;
-  text-align: center;
-  white-space: nowrap;
-}
-#quickThemes button, #invPairings button {
-  flex: 1 1 auto;
-  min-height: 36px;
-  padding: 6px 10px;
-  font-size: 12px;
-  white-space: nowrap;
-  text-align: center;
-  justify-content: center;
-}
-.dl-group {
-  gap: 8px;
-}
-.dl-group > button {
-  flex: 1 1 calc(50% - 4px);
-  min-width: 0;
-  min-height: 40px;
-  padding: 8px 10px;
-  font-size: 12.5px;
-  justify-content: center;
-  text-align: center;
-  white-space: nowrap;
-}
-@media (max-width: 340px) {
-  .studio-tab { flex: 1 1 calc(50% - 6px); }
-}
-
-/* Mobile Canvas Stage */
-.maker { grid-template-columns: minmax(0, 1fr) !important; gap: 14px; width: 100%; }
-.stage { padding: 12px; border-radius: 18px; min-height: 220px; }
-#cv, #invCv, .inv-preview-pane #invCv {
-  max-height: min(46vh, 420px) !important;
-  min-height: 180px;
-  max-width: 100%;
-  border-radius: 10px;
-}
-.inv-preview-pane { position: static !important; order: -1; }
-.inv-preview-pane .stage { min-height: 220px; }
-.inv-mode-switch { position: static; margin-bottom: 4px; }
-.stage-bar {
-  padding: 9px 11px;
-  font-size: 12px;
-  gap: 8px;
-}
-.stage-bar .hint-inline { font-size: 11.5px; }
-.stage-actions { width: 100%; justify-content: space-between; }
-
-/* Mobile Bottom Navigation Bar */
-.mob-nav {
-  position: fixed;
-  left: 0; right: 0; bottom: 0;
-  z-index: 120;
-  display: flex;
-  justify-content: center;
-  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
-  background: color-mix(in srgb, var(--panel) 94%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-top: 1.5px solid var(--line);
-  box-shadow: 0 -8px 28px -10px rgba(0, 0, 0, 0.22);
-}
-.mob-nav-inner {
-  display: flex;
-  gap: 8px;
-  width: 100%;
-  max-width: 520px;
-}
-.mob-nav button {
-  flex: 1;
-  border: 0;
-  background: transparent;
-  color: var(--mute);
-  border-radius: 14px;
-  padding: 8px 6px;
-  min-height: 48px;
-  font: 600 12.5px/1.2 "DM Sans", sans-serif;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  transition: all .18s;
-}
-.mob-nav button span.m-ico { font-size: 18px; line-height: 1; }
-.mob-nav button[aria-selected="true"] {
-  background: linear-gradient(135deg, #f2603a, #ff9a4d);
-  color: #fff;
-  box-shadow: 0 6px 16px -6px rgba(242, 96, 58, .55);
-}
-
-/* Mobile Fullscreen Editor refinements */
-.wc-fs-top { padding: 8px 10px; gap: 6px; }
-.wc-fs-title { font-size: 13.5px; }
-.wc-fs-btn { padding: 6px 9px; font-size: 12px; min-height: 36px; }
-.wc-fs-viewport { padding: 12px; }
-.wc-fs-bottom { padding: 8px 10px; font-size: 11.5px; }
-.wc-fs-inspector {
-  width: 100% !important;
-  max-width: 100% !important;
-  top: auto !important;
-  left: 0; right: 0; bottom: 0;
-  height: 54vh;
-  border-left: 0 !important;
-  border-top: 1.5px solid rgba(255,255,255,.16);
-  border-radius: 20px 20px 0 0;
-  box-shadow: 0 -14px 36px rgba(0,0,0,.6);
-  transition: height .3s cubic-bezier(.22,1,.36,1), opacity .22s ease;
-}
-.wc-fs-inspector.collapsed {
-  height: 0 !important;
-  width: 100% !important;
-  opacity: 0;
-  pointer-events: none;
-}
 </style>
-
 </head>
 <body>
+<a class="wc-skip-link" href="#wcStudioStage">Skip to main content</a>
 
 <!-- Opening Welcome Animation (shown once per session) -->
 <div class="splash" id="introSplash" role="dialog" aria-modal="true" aria-label="Welcome to Wishcraft" hidden>
@@ -961,7 +722,7 @@ textarea.in { min-height: 84px; }
     </div>
     <div class="feat">
       <div><i>✍️</i><p style="margin:0"><b>Write &amp; Blend Tones</b><span>Combine multiple tones like Funny + Heartfelt with inside jokes and milestones.</span></p></div>
-      <div><i>🎨</i><p style="margin:0"><b>Style with Cursor Control</b><span>56 customizable patterns, 55 font families, 10 scene transitions, 17 text motions, photo filters, and Undo/Redo on canvas.</span></p></div>
+      <div><i>🎨</i><p style="margin:0"><b>Style with Cursor Control</b><span>56 customizable patterns, 52 font families, 10 scene transitions, 17 text motions, photo filters, and Undo/Redo on canvas.</span></p></div>
       <div><i>🎬</i><p style="margin:0"><b>Animate &amp; Share Anywhere</b><span>Export crisp PNG, MP4/WebM video with music, or dithered GIF—or share in one tap on mobile.</span></p></div>
     </div>
   </div>
@@ -969,17 +730,18 @@ textarea.in { min-height: 84px; }
 
 <!-- Two-Section Mode Switcher -->
 <nav class="sec-nav" id="sectionNav" role="tablist" aria-label="Studio Sections">
-  <button type="button" role="tab" data-sec="wish" aria-selected="true">✍️ Wish &amp; Card Studio</button>
-  <button type="button" role="tab" data-sec="invite" aria-selected="false">💌 Event Invitation Studio</button>
+  <button type="button" role="tab" data-sec="wish" aria-selected="true"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L20 7l-3-3L5 16z"/></svg> Wish &amp; Card Studio</button>
+  <button type="button" role="tab" data-sec="invite" aria-selected="false"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg> Event Invitation Studio</button>
+  <button type="button" role="tab" data-sec="surprise" aria-selected="false"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 5.6L20 5l-2.6 5.7L23 12l-5.6 1.3L20 19l-5.8-2.6L12 22l-2.2-5.6L4 19l2.6-5.7L1 12l5.6-1.3L4 5l5.8 2.6z"/></svg> Surprise Page Studio</button>
 </nav>
 
-<div class="wc-studio-stage" id="wcStudioStage">
+<div class="wc-studio-stage" id="wcStudioStage" tabindex="-1">
 <!-- Main Workspace: Section 1 (Wish Generator & Card Maker) -->
 <main class="wrap" id="wishSection">
   <!-- Left Panel: Wish Form -->
-  <aside class="panel" id="wishFormPanel">
+  <aside class="panel">
     <h1>Say it <em>beautifully.</em></h1>
-    <p class="lead">Tell us who it’s for and mix your vibes — we’ll write three wishes and help you turn one into a post, video, or GIF.</p>
+    <p class="lead">Tell us who it’s for and mix your vibes. We’ll write three wishes and help you turn one into a post, video, or GIF.</p>
 
     <div class="two">
       <div>
@@ -1000,8 +762,8 @@ textarea.in { min-height: 84px; }
     <input id="cu" class="in" style="margin-top:10px" placeholder="Type your occasion, e.g. Housewarming" aria-label="Your own occasion" maxlength="40" autocomplete="off" hidden>
 
     <div class="two">
-      <div><label for="rn">Recipient’s name</label><input id="rn" class="in" value="Priya" autocomplete="off"></div>
-      <div><label for="yn">Your name <small>optional</small></label><input id="yn" class="in" value="Arjun" autocomplete="off"></div>
+      <div><label for="rn">Recipient’s name</label><input id="rn" class="in" value="Alex" autocomplete="off"></div>
+      <div><label for="yn">Your name <small>optional</small></label><input id="yn" class="in" value="Sam" autocomplete="off"></div>
     </div>
 
     <label for="rel">They are your…</label>
@@ -1012,15 +774,30 @@ textarea.in { min-height: 84px; }
     <div id="tones" class="chips" role="group" aria-labelledby="tl"></div>
 
     <label for="pt">Personal touches <small>memories, inside jokes, milestones</small></label>
-    <textarea id="pt" class="in" rows="4">She always burns the toast
-We met at the chess club</textarea>
+    <textarea id="pt" class="in" rows="4">The little ritual we always keep
+The joke that still makes us laugh</textarea>
     <p class="hint">One idea per line works best.</p>
+
+    <section class="wc-fun" id="funPromptBox" aria-labelledby="funPromptLabel">
+      <div class="wc-fun-head">
+        <span class="wc-fun-kicker" id="funPromptLabel">✨ Ask a tiny thing</span>
+        <button type="button" class="wc-fun-shuffle" id="funNext" aria-label="Show a different fun question">Shuffle ↻</button>
+      </div>
+      <p class="wc-fun-q" id="funPromptQ" aria-live="polite">What tiny habit of theirs would you miss the most?</p>
+      <label class="wc-sr-only" for="funAnswer">Your answer to the fun question</label>
+      <div class="wc-fun-row">
+        <input id="funAnswer" class="wc-fun-input" maxlength="140" autocomplete="off" placeholder="Type a tiny detail…">
+        <button type="button" class="wc-fun-add" id="funAdd">Add spark</button>
+      </div>
+      <p class="wc-fun-status" id="funStatus" role="status" aria-live="polite">Answers drop straight into Personal touches.</p>
+      <div class="wc-fun-dots" id="funDots" aria-hidden="true"></div>
+    </section>
 
     <div class="aiw">
       <div class="aiw-top">
         <div><b>AI writer</b><small id="aiSub">Built-in tone blender active (add any AI API key)</small></div>
         <div class="aiw-right">
-          <button type="button" class="aiw-key-btn" id="toggleKeyBtn" title="Configure AI provider & API key">🔑 Key</button>
+          <button type="button" class="aiw-key-btn" id="toggleKeyBtn" title="Configure AI provider & API key"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 10a5 5 0 1 0-4 5l1-1h2v-2h2v-2zM7 9h.01"/></svg> Key</button>
           <button id="ai" class="switch" role="switch" aria-checked="true" aria-label="AI writer"></button>
         </div>
       </div>
@@ -1031,7 +808,7 @@ We met at the chess club</textarea>
             <option value="gemini">Google Gemini</option>
             <option value="openai">OpenAI (ChatGPT)</option>
             <option value="anthropic">Anthropic Claude</option>
-            <option value="groq">Groq</option>
+            <option value="groq">Grok</option>
             <option value="openrouter">OpenRouter</option>
             <option value="custom">Custom OpenAI-Compatible</option>
           </select>
@@ -1048,8 +825,7 @@ We met at the chess club</textarea>
   </aside>
 
   <!-- Right Column: Wishes + Card/Video/GIF Maker -->
-  <div id="wishRightCol">
-    <div id="wishesPane">
+  <div>
     <div class="head">
       <div>
         <h2>Your wishes</h2>
@@ -1063,7 +839,6 @@ We met at the chess club</textarea>
     </div>
     <p id="note"></p>
     <div id="wishes"></div>
-    </div>
 
     <!-- Card & Video/GIF Maker -->
     <section class="mk" id="maker">
@@ -1073,8 +848,8 @@ We met at the chess club</textarea>
           <p class="mute">Click, drag, resize, or double-click any text directly on the canvas.</p>
         </div>
         <div class="dl-group" id="dlGroup">
-          <button class="btn soft" id="shareBtn" title="Share card or wish">📤 Share</button>
-          <button class="btn soft" id="copyImgBtn" title="Copy card image to clipboard">📋 Copy Image</button>
+          <button class="btn soft" id="shareBtn" title="Share card or wish"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v8h14v-8"/></svg> Share</button>
+          <button class="btn soft" id="copyImgBtn" title="Copy card image to clipboard"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg> Copy Image</button>
           <button class="go sm" id="dlPng">Download PNG</button>
           <button class="btn soft" id="btnPlayToggle" hidden>⏸ Pause</button>
           <button class="go sm" id="dlVideo" hidden>Download Video</button>
@@ -1092,28 +867,31 @@ We met at the chess club</textarea>
             </div>
           </div>
           <div class="stage-bar">
-            <span class="hint-inline">👆 Tap &amp; drag · Corner dot to resize · Double-tap to edit</span>
+            <span class="hint-inline">🖱️ Drag to move · Corner handle to resize · Double-click to edit</span>
             <div class="stage-actions">
               <button class="btn soft" id="undoBtn" style="padding:6px 10px;font-size:12px" disabled title="Undo (Ctrl+Z)">↩ Undo</button>
               <button class="btn soft" id="redoBtn" style="padding:6px 10px;font-size:12px" disabled title="Redo (Ctrl+Y)">↪ Redo</button>
-              <label style="display:inline-flex;align-items:center;gap:5px;margin:0 4px;font-weight:500;font-size:12px;cursor:pointer">
-                <input type="checkbox" id="showGuides" checked> Guides
-              </label>
+              <fieldset>
+                <legend class="wc-sr-only">Canvas display options</legend>
+                <label style="display:inline-flex;align-items:center;gap:5px;margin:0 4px;font-weight:500;font-size:12px;cursor:pointer">
+                  <input type="checkbox" id="showGuides" checked> Guides
+                </label>
+              </fieldset>
               <button class="btn soft" id="resetPos" style="padding:6px 10px;font-size:12px">Reset</button>
             </div>
           </div>
-          <div class="export-status" id="exportStatus" role="status"></div>
+          <div class="export-status" id="exportStatus" role="status" aria-live="polite"></div>
         </div>
 
         <!-- Right: Tabbed Studio Controls -->
         <div class="ctl">
           <!-- Always-visible Format Bar -->
           <div class="ctl-top-fmt">
-            <h5>Format &amp; Mode</h5>
+            <h3>Format &amp; Mode</h3>
             <div class="seg" id="fmt">
-              <button data-v="post">🖼️ Post 1:1</button>
-              <button data-v="story">📱 Story 9:16</button>
-              <button data-v="motion">🎬 Video / GIF</button>
+              <button data-v="post">Post 1:1</button>
+              <button data-v="story">Story 9:16</button>
+              <button data-v="motion">Video / GIF</button>
             </div>
           </div>
 
@@ -1254,7 +1032,7 @@ We met at the chess club</textarea>
           <div class="tab-pane" data-pane="font" role="tabpanel" hidden>
             <h4>Typography</h4>
             <div class="ty" id="ty"></div>
-            <label for="fontSelect" style="margin:6px 0 6px;font-size:12.5px">All Font Families (55)</label>
+            <label for="fontSelect" style="margin:6px 0 6px;font-size:12.5px">All Font Families (52)</label>
             <input id="fontSearch" class="in" placeholder="Filter fonts (e.g. script, serif, mono)…" style="padding:7px 10px;font-size:12.5px;margin-bottom:6px" aria-label="Filter font families">
             <select id="fontSelect" class="in" style="padding:8px 12px;font-size:13.5px"></select>
 
@@ -1324,7 +1102,7 @@ We met at the chess club</textarea>
 
           <!-- TAB 5: Motion & Music -->
           <div class="tab-pane motion-box" data-pane="motion" role="tabpanel" hidden>
-            <h4>🎬 Video / GIF Studio</h4>
+            <h4>Video / GIF Studio</h4>
             <p class="hint" id="motionHint" style="margin:0 0 10px">Switch Mode above to <b>Video / GIF</b> to preview animations &amp; export.</p>
             <h5>Aspect Ratio</h5>
             <div class="seg" id="mRatio">
@@ -1391,7 +1169,7 @@ We met at the chess club</textarea>
               <label class="rg" style="margin-top:0">Speed <input type="range" id="mSpeed" min="50" max="200" value="100"><span class="val" id="mSpeedV">1.0x</span></label>
               <label class="rg">Intensity <input type="range" id="mIntensity" min="25" max="200" value="100"><span class="val" id="mIntensityV">100%</span></label>
               <div class="seg" id="mDurSeg" style="margin-top:8px">
-                <span style="font-size:12px;font-weight:600;color:var(--mute);margin-right:4px">Loop:</span>
+                <span style="font-size:12px;font-weight:600;color:var(--mute);background:var(--panel);margin-right:4px">Loop:</span>
                 <button data-v="3" aria-pressed="false">3s</button>
                 <button data-v="5" aria-pressed="true">5s</button>
                 <button data-v="8" aria-pressed="false">8s</button>
@@ -1430,7 +1208,7 @@ We met at the chess club</textarea>
 
     <div id="invDetailsPane">
       <aside class="panel">
-    <h1>Invite with <em>grace.</em></h1>
+    <h2 class="inv-title">Invite with <em>grace.</em></h2>
     <p class="lead">Craft print-ready &amp; mobile invitations with paired typography, monogram crests, custom text colors, and calendar files.</p>
 
     <label style="margin-top:0">1-Click Event Templates</label>
@@ -1438,7 +1216,7 @@ We met at the chess club</textarea>
       <button type="button" class="inv-tpl" data-tpl="wedding" aria-pressed="true">💍 Wedding / Reception</button>
       <button type="button" class="inv-tpl" data-tpl="corporate" aria-pressed="false">🏛️ Corporate Gala</button>
       <button type="button" class="inv-tpl" data-tpl="birthday" aria-pressed="false">🎂 Milestone Birthday</button>
-      <button type="button" class="inv-tpl" data-tpl="engagement" aria-pressed="false">✨ Engagement / Roka</button>
+      <button type="button" class="inv-tpl" data-tpl="engagement" aria-pressed="false">✨ Engagement Party</button>
       <button type="button" class="inv-tpl" data-tpl="baby" aria-pressed="false">🍼 Baby Shower</button>
       <button type="button" class="inv-tpl" data-tpl="housewarming" aria-pressed="false">🏡 Housewarming</button>
       <button type="button" class="inv-tpl" data-tpl="dinner" aria-pressed="false">🥂 Cocktail Soirée</button>
@@ -1449,7 +1227,7 @@ We met at the chess club</textarea>
     <input id="invEyebrow" class="in" value="TOGETHER WITH THEIR FAMILIES" autocomplete="off">
 
     <label for="invTitle">Event / Honoree Title</label>
-    <input id="invTitle" class="in" value="Aarav &amp; Meera" autocomplete="off">
+    <input id="invTitle" class="in" value="Alex &amp; Sam" autocomplete="off">
 
     <label for="invSub">Invitation Wording / Subtitle</label>
     <textarea id="invSub" class="in" rows="2" style="min-height:60px">Request the pleasure of your company as they celebrate their wedding</textarea>
@@ -1460,21 +1238,21 @@ We met at the chess club</textarea>
     </div>
 
     <label for="invVenue">Venue Name</label>
-    <input id="invVenue" class="in" value="The Taj West End, Ballroom" autocomplete="off">
+    <input id="invVenue" class="in" value="The Grand Hotel, Ballroom" autocomplete="off">
 
     <label for="invAddr">Full Address / City</label>
-    <input id="invAddr" class="in" value="Race Course Road, Bengaluru" autocomplete="off">
+    <input id="invAddr" class="in" value="100 Market Street, Springfield" autocomplete="off">
 
     <div class="two">
-      <div><label for="invHost">Hosted By</label><input id="invHost" class="in" value="The Sharma &amp; Iyer Families" autocomplete="off"></div>
-      <div><label for="invDress">Dress Code <small>optional</small></label><input id="invDress" class="in" value="Festive Formal" autocomplete="off"></div>
+      <div><label for="invHost">Hosted By</label><input id="invHost" class="in" value="The Morgan &amp; Lee Families" autocomplete="off"></div>
+      <div><label for="invDress">Dress Code <small>optional</small></label><input id="invDress" class="in" value="Cocktail Attire" autocomplete="off"></div>
     </div>
 
     <label for="invSched">Schedule / Highlights <small>optional</small></label>
     <input id="invSched" class="in" value="6:30 PM Welcome · 7:30 PM Ceremony · 9:00 PM Dinner" autocomplete="off">
 
     <label for="invRsvp">RSVP Contact &amp; Deadline</label>
-    <input id="invRsvp" class="in" value="RSVP by Dec 10 · rsvp@aaravmeera.com · +91 98765 43210" autocomplete="off">
+    <input id="invRsvp" class="in" value="RSVP by Dec 10 · rsvp@example.com · +1 555 010 1234" autocomplete="off">
 
     <label for="invQrUrl">RSVP / Venue Map Link <small>optional QR code</small></label>
     <input id="invQrUrl" type="url" class="in" placeholder="https://maps.google.com/... or RSVP link" autocomplete="off">
@@ -1486,7 +1264,7 @@ We met at the chess club</textarea>
     <div id="invDesignPane" class="panel" style="padding:20px" hidden>
       <div class="ctl">
         <div class="ctl-top-fmt">
-          <h5>Invitation Size / Ratio</h5>
+          <h3>Invitation Size / Ratio</h3>
           <div class="seg" id="invFmt">
             <button type="button" data-v="5:7" aria-pressed="true">💌 5:7 Print (300 DPI)</button>
             <button type="button" data-v="9:16" aria-pressed="false">📱 9:16 Story</button>
@@ -1651,7 +1429,7 @@ We met at the chess club</textarea>
               <span id="invBFontPreview">Lora</span>
             </button>
           </div>
-          <input id="invFontSearch" class="in" placeholder="Search 55 fonts (e.g. script, serif, modern)…" style="padding:7px 10px;font-size:12.5px;margin-bottom:8px" aria-label="Search invitation fonts">
+          <input id="invFontSearch" class="in" placeholder="Search 52 fonts (e.g. script, serif, modern)…" style="padding:7px 10px;font-size:12.5px;margin-bottom:8px" aria-label="Search invitation fonts">
           <div class="inv-font-list" id="invFontList" role="listbox" aria-label="Visual font selector"></div>
 
           <h5>All Text Colors</h5>
@@ -1712,8 +1490,8 @@ We met at the chess club</textarea>
         <p class="mute">Customize layout, paired fonts, text colors, 56 patterns, borders &amp; paper texture.</p>
       </div>
       <div class="dl-group">
-        <button class="btn soft" id="invShareBtn" type="button">📤 Share</button>
-        <button class="btn soft" id="invCopyBtn" type="button">📋 Copy Image</button>
+        <button class="btn soft" id="invShareBtn" type="button"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v8h14v-8"/></svg> Share</button>
+        <button class="btn soft" id="invCopyBtn" type="button"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg> Copy Image</button>
         <button class="btn soft" id="invPrintBtn" type="button">🖨️ Print / PDF</button>
         <button class="go sm" id="invDlPng" type="button">Download PNG</button>
       </div>
@@ -1734,7 +1512,7 @@ We met at the chess club</textarea>
           </div>
         </div>
         <div class="stage-bar">
-          <span class="hint-inline">👆 Tap &amp; drag · Corner dot to resize · Double-tap to edit</span>
+          <span class="hint-inline">🖱️ Drag to move · Corner handle to resize · Double-click to edit</span>
           <div class="stage-actions">
             <button class="btn soft" id="invUndoBtn" type="button" style="padding:6px 10px;font-size:12px" disabled title="Undo (Ctrl+Z)">↩ Undo</button>
             <button class="btn soft" id="invRedoBtn" type="button" style="padding:6px 10px;font-size:12px" disabled title="Redo (Ctrl+Y)">↪ Redo</button>
@@ -1754,13 +1532,192 @@ We met at the chess club</textarea>
   </div>
 </section>
 
+<!-- Third Workspace: Generic Surprise Page Builder -->
+<section class="wrap wc-surprise" id="surpriseSection" hidden aria-labelledby="spTitle">
+  <aside class="panel sp-controls">
+    <span class="sp-kicker">Surprise Page Studio</span>
+    <h2 id="spTitle">One link. A whole <em>little world.</em></h2>
+    <p class="lead">Make a tiny page for any moment — a thank-you, a milestone, a hello, or no reason at all. Pick a mood, switch on the pieces you want, then share the preview.</p>
+    <button type="button" class="btn soft sp-shuffle" id="spShuffle">✨ Surprise me</button>
+
+    <div class="sp-step">
+      <h3><span>1</span> Who is it for?</h3>
+      <div class="two">
+        <div><label for="spFor" style="margin-top:0">Their name</label><input id="spFor" class="in" value="Friend" maxlength="40" autocomplete="off"></div>
+        <div><label for="spFrom" style="margin-top:0">From</label><input id="spFrom" class="in" value="Someone who cares" maxlength="40" autocomplete="off"></div>
+      </div>
+      <label for="spOccasion">Moment</label>
+      <input id="spOccasion" class="in" value="Just because" maxlength="48" autocomplete="off">
+      <div class="lb" id="spRelLabel">They are your…</div>
+      <div class="chips" id="spRelations" role="group" aria-labelledby="spRelLabel"></div>
+      <p class="hint" id="spAdaptNote">Words, mascot and game prize adapt to who you pick.</p>
+    </div>
+
+    <div class="sp-step">
+      <h3><span>2</span> Pick a mood</h3>
+      <div class="sp-themes" id="spThemes" role="group" aria-label="Page mood"></div>
+      <p class="hint" id="spThemeNote">Midnight Bloom</p>
+    </div>
+
+    <div class="sp-step">
+      <h3><span>3</span> Switch on the moments</h3>
+      <div class="sp-block-grid" id="spBlockGrid" role="group" aria-label="Page moments"></div>
+      <p class="hint" id="spBlockNote">12 moments available. Tap one to add or remove it.</p>
+    </div>
+
+    <details class="sp-detail" open>
+      <summary>Words, notes &amp; photos</summary>
+      <label for="spLetter">A letter</label>
+      <textarea id="spLetter" class="in" rows="3" placeholder="Write the note you’d want them to keep.">Some people make ordinary days feel like a small celebration. This page is a little thank-you for being you.</textarea>
+      <label for="spReasons">Reasons list <small>one per line</small></label>
+      <textarea id="spReasons" class="in" rows="3" placeholder="One reason per line">The way you listen
+How you make room for everyone
+That laugh at the wrong moment</textarea>
+      <label for="spVoiceText">Voice note words <small>read aloud on the device</small></label>
+      <textarea id="spVoiceText" class="in" rows="2" placeholder="Write what your voice note would say.">If I could say one thing out loud, it would be this: I’m glad you’re here.</textarea>
+      <label for="spSong">Favourite song link <small>optional</small></label>
+      <input id="spSong" class="in" type="url" placeholder="Paste a song or playlist link" autocomplete="off">
+      <label for="spSecret">Hidden message</label>
+      <input id="spSecret" class="in" value="You were the surprise all along." maxlength="120" autocomplete="off">
+      <label for="spFuture">A note for later</label>
+      <textarea id="spFuture" class="in" rows="2">Open this whenever you need a reminder that someone is rooting for you.</textarea>
+      <div class="two">
+        <div><label for="spDate">Countdown to</label><input id="spDate" class="in" type="date"></div>
+        <div><label for="spUnlock">Later note opens</label><input id="spUnlock" class="in" type="date"></div>
+      </div>
+      <label for="spGalleryInput">Gallery photos <small>stays on this device</small></label>
+      <input id="spGalleryInput" class="in" type="file" accept="image/*" multiple>
+    </details>
+
+    <div class="sp-step">
+      <h3><span>4</span> Add a tiny game</h3>
+      <div class="sp-game-buttons" id="spGameButtons" role="group" aria-label="Mini games"></div>
+      <p class="hint">The game opens inside the tablet preview.</p>
+    </div>
+
+    <details class="sp-detail">
+      <summary>Friend wishes &amp; sharing</summary>
+      <label for="spWishInput">Add a wish from someone else</label>
+      <div class="wc-fun-row">
+        <input id="spWishInput" class="wc-fun-input" maxlength="160" placeholder="A quick note from a friend…">
+        <button type="button" class="wc-fun-add" id="spWishAdd">Add wish</button>
+      </div>
+      <p class="sp-wish-status" id="spWishStatus" role="status" aria-live="polite">Wishes stay in this browser.</p>
+      <ul class="sp-wish-list" id="spWishList"></ul>
+      <label for="spPass">Private preview password</label>
+      <div class="wc-fun-row">
+        <input id="spPass" class="wc-fun-input" type="text" maxlength="24" placeholder="Optional" autocomplete="off">
+        <button type="button" class="wc-fun-add" id="spLockBtn">Lock</button>
+      </div>
+      <label for="spLink">Preview link</label>
+      <div class="wc-fun-row">
+        <input id="spLink" class="wc-fun-input" readonly aria-label="Generated preview link">
+        <button type="button" class="wc-fun-add" id="spCopyLink">Copy</button>
+      </div>
+      <p class="sp-wish-status" id="spShareStatus" role="status" aria-live="polite">Local preview — nothing is published.</p>
+      <canvas id="spShareTile" class="sp-share-tile" width="132" height="132" aria-label="Decorative share tile"></canvas>
+    </details>
+  </aside>
+
+  <div class="sp-preview-col">
+    <div class="sp-preview-head">
+      <div><span class="sp-kicker">Live preview</span><h3>Your surprise page</h3></div>
+      <span class="sp-live-pill" id="spLivePill">12 moments on</span>
+    </div>
+
+    <div class="sp-tablet" id="spTablet">
+      <div class="sp-camera" aria-hidden="true"></div>
+      <div class="sp-screen">
+        <div class="sp-browser"><span id="spScreenUrl">surprise.page/your-link</span><span aria-hidden="true">♥</span></div>
+        <div class="sp-scroll" id="spScroll">
+          <article class="sp-card sp-block sp-hero" data-block="hero">
+            <span class="sp-hello">hello</span>
+            <div class="sp-mascot" id="spMascot" aria-hidden="true">✨</div>
+            <h3 id="spHeroTitle">For Friend</h3>
+            <p id="spHeroSub">A little place built for someone who makes things brighter.</p>
+            <span class="sp-from" id="spHeroFrom">from Someone who cares</span>
+          </article>
+          <article class="sp-card sp-block" data-block="voice">
+            <b>Voice note</b>
+            <button type="button" class="sp-mini-btn" id="spVoicePlay">▶ Play my note</button>
+            <p class="sp-small" id="spVoicePreview">Tap to hear the note.</p>
+          </article>
+          <article class="sp-card sp-block" data-block="song">
+            <b>Our song</b>
+            <div class="sp-song"><span aria-hidden="true">♫</span><span id="spSongChip">Add a song link above</span></div>
+          </article>
+          <article class="sp-card sp-block" data-block="letter">
+            <b>A letter for you</b>
+            <p id="spLetterText"></p>
+          </article>
+          <article class="sp-card sp-block" data-block="reasons">
+            <b>Reasons</b>
+            <ul id="spReasonsList"></ul>
+          </article>
+          <article class="sp-card sp-block" data-block="gallery">
+            <b>Little gallery</b>
+            <div class="sp-gallery" id="spGallery"></div>
+            <p class="sp-small" id="spGalleryHint">Add photos in the controls.</p>
+          </article>
+          <article class="sp-card sp-block" data-block="countdown">
+            <b>Countdown</b>
+            <div class="sp-count" id="spCountdown">—d —h —m —s</div>
+            <small class="sp-small">Until the moment</small>
+          </article>
+          <article class="sp-card sp-block" data-block="secret">
+            <b>Secret message</b>
+            <button type="button" class="sp-mini-btn" id="spSecretBtn">Tap to reveal</button>
+            <p class="sp-small" id="spSecretNote" hidden></p>
+          </article>
+          <article class="sp-card sp-block" data-block="future">
+            <b>A note for later</b>
+            <p class="sp-small" id="spFutureNote"></p>
+            <small class="sp-small" id="spUnlockLabel">Opens on a date you choose</small>
+          </article>
+          <article class="sp-card sp-block" data-block="cake">
+            <b>Make a wish</b>
+            <div class="sp-cake" id="spCake" aria-hidden="true"><i></i><i></i><i></i><i></i><span></span></div>
+            <button type="button" class="sp-mini-btn" id="spBlow">Blow out the candles</button>
+          </article>
+          <article class="sp-card sp-block" data-block="comfort">
+            <b>Comfort cards</b>
+            <div class="sp-comfort"><span>Tap me</span><span>And me</span><span>One more</span></div>
+          </article>
+          <article class="sp-card sp-block" data-block="envelope">
+            <b>Sealed note</b>
+            <button type="button" class="sp-mini-btn" id="spEnvelope">✉ Open the envelope</button>
+            <p class="sp-small" id="spEnvelopeNote" hidden>Thanks for being part of the story. More good things are coming.</p>
+          </article>
+        </div>
+
+        <div class="sp-game-layer" id="spGameLayer" hidden>
+          <div class="sp-game-head"><strong id="spGameName">Mini game</strong><button type="button" id="spGameClose">Close ✕</button></div>
+          <div class="sp-game-stage" id="spGameStage"></div>
+          <p class="sp-game-status" id="spGameStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="sp-lock-layer" id="spLockLayer" hidden>
+          <div class="sp-lock-card">
+            <span aria-hidden="true">🔒</span>
+            <strong>Only for you</strong>
+            <input id="spLockInput" class="in" type="text" placeholder="Enter the password" aria-label="Preview password">
+            <button type="button" class="sp-mini-btn" id="spUnlockBtn">Open the page</button>
+            <p class="sp-small" id="spLockStatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Everything updates as you type. This is a local preview — nothing is published.</p>
+  </div>
+</section>
+
 </div>
 
 <!-- Footer -->
 <footer>
   <img class="footer-emblem wc-logo-img" src="" alt="Wishcraft logo">
   <div>Wishcraft · Greeting card, wish &amp; video/GIF generator</div>
-  <div class="footer-founders">Founded by <strong>Sashanth &amp; Chandhruraja</strong></div>
+  <div class="footer-founders">Made for <strong>every kind of moment</strong></div>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -2313,8 +2270,8 @@ function loadSavedDraft() {
     $("#cu").value = d.cu || "";
     $("#cu").hidden = st.occ !== "Custom occasion";
     if (st.occ === "Custom occasion") syncCu();
-    $("#rn").value = d.rn ?? "Priya";
-    $("#yn").value = d.yn ?? "Arjun";
+    $("#rn").value = d.rn ?? "Alex";
+    $("#yn").value = d.yn ?? "Sam";
     $("#rel").value = d.rel && RELS.includes(d.rel) ? d.rel : "Friend";
     $("#relCu").value = d.relCu || "";
     $("#relCu").hidden = $("#rel").value !== "Custom";
@@ -2449,7 +2406,7 @@ const AI_PROVIDERS = {
   gemini:     { label: "Gemini",     model: "gemini-2.5-flash" },
   openai:     { label: "OpenAI",     model: "gpt-4o-mini", url: "https://api.openai.com/v1/chat/completions" },
   anthropic:  { label: "Claude",     model: "claude-3-5-haiku-latest", url: "https://api.anthropic.com/v1/messages" },
-  groq:       { label: "Groq",       model: "llama-3.3-70b-versatile", url: "https://api.groq.com/openai/v1/chat/completions" },
+  groq:       { label: "Grok",       model: "llama-3.3-70b-versatile", url: "https://api.groq.com/openai/v1/chat/completions" },
   openrouter: { label: "OpenRouter", model: "openai/gpt-4o-mini", url: "https://openrouter.ai/api/v1/chat/completions" },
   custom:     { label: "Custom AI",  model: "gpt-4o-mini", url: "" }
 };
@@ -3793,7 +3750,7 @@ function renderFrame(c, W, H, tSec, hideGuides) {
     }
     else if (st.mAnim === "blur_in") { animAlpha = enterP; animBlur = (1 - easeOut) * 18; }
     else if (st.mAnim === "typewriter") {
-      const frac = Math.min(1, (loopT * speed) / (dur * 0.68));
+      const frac = Math.min(1, loopT / (dur * 0.68));
       bodyRenderText = texts.body.slice(0, Math.max(1, Math.floor(texts.body.length * frac)));
     }
     else if (st.mAnim === "zoom") animScale = 1 + 0.045 * Math.sin(sTime * 2.4);
@@ -4115,7 +4072,7 @@ function getLastBox(key) {
 function hitHandle(pt) {
   const b = getLastBox(selectedEl);
   if (!b) return false;
-  return Math.hypot(pt.x - (b.x + b.w), pt.y - (b.y + b.h)) <= 56;
+  return Math.hypot(pt.x - (b.x + b.w), pt.y - (b.y + b.h)) <= 40;
 }
 function hitElement(pt) {
   if (lastBoxes.stickers) {
@@ -4318,7 +4275,6 @@ async function shareCardOrWish() {
 }
 
 async function exportVideo() {
-  if (exporting) return;
   const status = $("#exportStatus"), btn = $("#dlVideo");
   const cv = $("#cv");
   if (typeof MediaRecorder === "undefined" || !cv || typeof cv.captureStream !== "function") {
@@ -4473,7 +4429,6 @@ function encodeGIF(frames, width, height, delayCs) {
 }
 
 async function exportGIF() {
-  if (exporting) return;
   const status = $("#exportStatus"), btn = $("#dlGif");
   btn.disabled = true; $("#dlVideo").disabled = true;
   status.textContent = "Rendering HD GIF frames…";
@@ -4652,7 +4607,10 @@ function initSplash() {
   const splash = $("#introSplash");
   if (!splash) return;
   try {
-    if (sessionStorage.getItem("wc-splashed")) return;
+    if (sessionStorage.getItem("wc-splashed")) {
+      revealMainLayout();
+      return;
+    }
     sessionStorage.setItem("wc-splashed", "1");
   } catch (_) {}
 
@@ -4702,6 +4660,7 @@ function initSplash() {
     window.removeEventListener("resize", resize);
     document.removeEventListener("keydown", onKey);
     splash.classList.add("out");
+    revealMainLayout();
     setTimeout(() => { splash.hidden = true; }, 650);
   }
 
@@ -4721,10 +4680,80 @@ function initSplash() {
   }));
 }
 
+function revealMainLayout() {
+  document.body.classList.add("wc-layout-ready");
+}
+
+function initFunPrompts() {
+  const box = $("#funPromptBox");
+  if (!box) return;
+  const qEl = $("#funPromptQ"), input = $("#funAnswer"), addBtn = $("#funAdd"),
+        nextBtn = $("#funNext"), statusEl = $("#funStatus"), dotsEl = $("#funDots"),
+        labelEl = $("#funPromptLabel"), touches = $("#pt");
+  if (!qEl || !input || !addBtn || !nextBtn || !statusEl || !dotsEl || !labelEl || !touches) return;
+
+  const prompts = [
+    { q: "What tiny habit of theirs would you miss the most?", hint: "e.g. saves the last bite for you", tone: "Heartfelt" },
+    { q: "What’s the funniest thing you still laugh about together?", hint: "e.g. the raincoat at the beach", tone: "Funny" },
+    { q: "What did they do recently that quietly made you proud?", hint: "e.g. learned a new recipe at midnight", tone: "Proud" },
+    { q: "If this wish had a soundtrack, what song would play?", hint: "e.g. that chorus in the car", tone: "Playful" },
+    { q: "What would you thank them for that they don’t expect?", hint: "e.g. always picking up the phone", tone: "Grateful" },
+    { q: "What’s one wish you’d whisper just for them?", hint: "e.g. more slow mornings", tone: "Poetic" }
+  ];
+  let index = 0, added = 0;
+  dotsEl.innerHTML = prompts.map(() => '<span class="wc-fun-dot"></span>').join("");
+  const dots = Array.from(dotsEl.children);
+
+  function show(next, animate) {
+    index = (next + prompts.length) % prompts.length;
+    const p = prompts[index];
+    labelEl.textContent = `✨ ${p.tone} spark`;
+    qEl.textContent = p.q;
+    input.placeholder = p.hint;
+    box.dataset.tone = p.tone;
+    dots.forEach((dot, i) => dot.classList.toggle("on", i === index));
+    if (animate) {
+      qEl.classList.remove("wc-fun-flip");
+      void qEl.offsetWidth;
+      qEl.classList.add("wc-fun-flip");
+    }
+  }
+
+  nextBtn.onclick = () => {
+    show(index + 1, true);
+    statusEl.textContent = "New little question — answer only what feels true.";
+    input.focus();
+  };
+
+  addBtn.onclick = () => {
+    const answer = input.value.trim().replace(/\s+/g, " ").slice(0, 140);
+    if (!answer) {
+      statusEl.textContent = "Type a tiny detail first — even three words count.";
+      input.focus();
+      return;
+    }
+    const lines = touches.value.split("\n").map(s => s.trim()).filter(Boolean);
+    lines.push(answer);
+    touches.value = lines.join("\n");
+    touches.dispatchEvent(new Event("input", { bubbles: true }));
+    input.value = "";
+    added += 1;
+    statusEl.textContent = `${added} spark${added === 1 ? "" : "s"} added to Personal touches. ✨`;
+    show(index + 1, true);
+  };
+
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); addBtn.click(); }
+  });
+
+  show(0, false);
+}
+
 function init() {
   hydrateBranding();
   initSplash();
   initTheme();
+  initFunPrompts();
   initCanvasInteraction();
 
   const occKeys = Object.keys(OCC);
@@ -4985,7 +5014,6 @@ function init() {
     if (!pr) return;
     cs.bg = { ...pr.bg }; cs.key = pr.key;
     cs.color = pr.color;
-    cs.textColors = { label: null, title: null, body: null };
     Object.assign(cs.border, pr.border);
     cs.textShadow = pr.shadow; cs.textBackdrop = pr.backdrop;
     selectFont(pr.font, false);
@@ -5079,7 +5107,6 @@ function init() {
       data: {
         bg: cs.bg, key: cs.key, pat: { ...cs.pat }, border: { ...cs.border },
         font: cs.font, bold: cs.bold, italic: cs.italic, color: cs.color,
-        textColors: { ...(cs.textColors || {}) },
         letterSpacing: cs.letterSpacing, lineHeight: cs.lineHeight,
         textShadow: cs.textShadow, textBackdrop: cs.textBackdrop,
         textGrad: cs.textGrad, textGradC1: cs.textGradC1, textGradC2: cs.textGradC2,
@@ -5097,7 +5124,6 @@ function init() {
     const item = getSavedStyles()[+b.dataset.idx];
     if (!item) return;
     Object.assign(cs, item.data);
-    cs.textColors = item.data.textColors ? { ...item.data.textColors } : { label: null, title: null, body: null };
     selectFont(cs.font, false);
     syncAllControlsFromState();
     pushHistory();
@@ -5326,12 +5352,12 @@ function init() {
    ========================================================================== */
 const INV_TPLS = {
   wedding: {
-    eyebrow: "TOGETHER WITH THEIR FAMILIES", title: "Aarav & Meera",
+    eyebrow: "TOGETHER WITH THEIR FAMILIES", title: "Alex & Sam",
     sub: "Request the pleasure of your company as they celebrate their wedding",
-    date: "2026-12-20", time: "6:30 PM Onwards", venue: "The Taj West End, Ballroom",
-    addr: "Race Course Road, Bengaluru", host: "The Sharma & Iyer Families",
-    dress: "Festive Formal", sched: "6:30 PM Welcome · 7:30 PM Ceremony · 9:00 PM Dinner",
-    rsvp: "RSVP by Dec 10 · rsvp@aaravmeera.com", crest: "A & M",
+    date: "2026-12-20", time: "6:30 PM Onwards", venue: "The Grand Hotel, Ballroom",
+    addr: "100 Market Street, Springfield", host: "The Morgan & Lee Families",
+    dress: "Cocktail Attire", sched: "6:30 PM Welcome · 7:30 PM Ceremony · 9:00 PM Dinner",
+    rsvp: "RSVP by Dec 10 · rsvp@example.com", crest: "A & S",
     bg: { ...PN[10], t: "p" }, key: "ip10", hFont: "Playfair Display", bFont: "Lora",
     hCol: "#2b1a13", tCol: "#4a372e", aCol: "#b45309", layout: "classic", div: "floral", foil: "gold",
     border: { style: "ornate", color: "#d4af37", opacity: 85, width: 4, radius: 18, pad: 46 }, paper: "cotton", panel: true
@@ -5339,8 +5365,8 @@ const INV_TPLS = {
   corporate: {
     eyebrow: "ANNUAL EXECUTIVE SUMMIT & GALA", title: "Future Forward 2027",
     sub: "Join industry leaders for an evening of keynote insights, recognition, and networking",
-    date: "2027-01-18", time: "5:30 PM – 10:00 PM", venue: "Grand Hyatt Convention Hall",
-    addr: "Bandra Kurla Complex, Mumbai", host: "Meridian Global Leadership",
+    date: "2027-01-18", time: "5:30 PM – 10:00 PM", venue: "Grand Convention Hall",
+    addr: "200 Market Street, Springfield", host: "Meridian Global Leadership",
     dress: "Business Formal", sched: "5:30 PM Reception · 6:30 PM Keynote · 8:00 PM Gala Dinner",
     rsvp: "Confirm attendance by Jan 8 · events@meridianglobal.com", crest: "FF27",
     bg: { t: "g", c: ["#0f2027", "#2a4a8a"], a: 135 }, key: "ig4", hFont: "Cinzel", bFont: "Inter",
@@ -5348,34 +5374,34 @@ const INV_TPLS = {
     border: { style: "artdeco", color: "#fde68a", opacity: 80, width: 3, radius: 0, pad: 44 }, paper: "smooth", panel: false
   },
   birthday: {
-    eyebrow: "LET'S CELEBRATE A MILESTONE", title: "Priya Turns 30!",
+    eyebrow: "LET'S CELEBRATE A MILESTONE", title: "Casey Turns 30!",
     sub: "Come raise a glass to thirty wonderful years of laughter, late nights, and great stories",
-    date: "2026-12-12", time: "7:30 PM Till Late", venue: "Olive Garden Terrace",
-    addr: "14th Main, Indiranagar", host: "Hosted by Arjun & Friends",
+    date: "2026-12-12", time: "7:30 PM Till Late", venue: "The Garden Terrace",
+    addr: "24 River Road", host: "Hosted by Sam & Friends",
     dress: "Cocktail Chic", sched: "7:30 PM Drinks · 9:00 PM Toast & Cake · 9:30 PM DJ",
-    rsvp: "RSVP by Dec 5 · +91 98765 12345", crest: "30",
+    rsvp: "RSVP by Dec 5 · +1 555 010 5678", crest: "30",
     bg: { ...PN[3], t: "p" }, key: "ip3", hFont: "Fraunces", bFont: "DM Sans",
     hCol: "#2b1a13", tCol: "#5c473b", aCol: "#f2603a", layout: "arch", div: "stars", foil: "none",
     border: { style: "double", color: "#f2603a", opacity: 65, width: 4, radius: 32, pad: 42 }, paper: "linen", panel: true
   },
   engagement: {
-    eyebrow: "SAVE THE DATE · RING CEREMONY", title: "Rohan & Ananya",
+    eyebrow: "SAVE THE DATE · RING CEREMONY", title: "Jordan & Avery",
     sub: "With joyful hearts, we invite you to bless the beginning of our forever",
-    date: "2027-02-14", time: "7:00 PM Onwards", venue: "Leela Palace, Royal Courtyard",
-    addr: "Old Airport Road, Bengaluru", host: "The Kapoor & Nair Families",
-    dress: "Pastel Ethnic", sched: "7:00 PM High Tea · 8:00 PM Ring Exchange · 9:00 PM Dinner",
-    rsvp: "RSVP by Feb 1 · +91 99000 11223", crest: "R & A",
+    date: "2027-02-14", time: "7:00 PM Onwards", venue: "The Grand Hotel, Royal Courtyard",
+    addr: "18 Lakeview Drive", host: "The Morgan & Lee Families",
+    dress: "Smart Casual", sched: "7:00 PM High Tea · 8:00 PM Ring Exchange · 9:00 PM Dinner",
+    rsvp: "RSVP by Feb 1 · +1 555 010 4321", crest: "J & A",
     bg: { ...PN[11], t: "p" }, key: "ip11", hFont: "Great Vibes", bFont: "Cormorant Garamond",
     hCol: "#4c0519", tCol: "#881337", aCol: "#e11d48", layout: "arch", div: "floral", foil: "rosegold",
     border: { style: "scalloped", color: "#fb7185", opacity: 75, width: 3, radius: 28, pad: 44 }, paper: "cotton", panel: true
   },
   baby: {
-    eyebrow: "A LITTLE MIRACLE IS ON THE WAY", title: "Baby Shower for Maya",
+    eyebrow: "A LITTLE MIRACLE IS ON THE WAY", title: "Baby Shower for Riley",
     sub: "Join us for an afternoon of warm wishes, games, and sweet treats",
     date: "2026-12-27", time: "3:00 PM – 6:00 PM", venue: "The Conservatory Tea Room",
-    addr: "42 Parkview Avenue", host: "Hosted by Neha & Friends",
+    addr: "42 Parkview Avenue", host: "Hosted by Sam & Friends",
     dress: "Soft Pastels", sched: "3:00 PM Tea · 4:00 PM Games · 5:00 PM Cake",
-    rsvp: "RSVP by Dec 18 · neha@example.com", crest: "BABY",
+    rsvp: "RSVP by Dec 18 · rsvp@example.com", crest: "BABY",
     bg: { ...PN[0], t: "p" }, key: "ip0", hFont: "Sacramento", bFont: "Nunito",
     hCol: "#3b2318", tCol: "#6b5144", aCol: "#d97706", layout: "classic", div: "stars", foil: "none",
     border: { style: "scalloped", color: "#e6c9a0", opacity: 90, width: 4, radius: 28, pad: 44 }, paper: "linen", panel: true
@@ -5383,10 +5409,10 @@ const INV_TPLS = {
   housewarming: {
     eyebrow: "NEW HOME · NEW MEMORIES", title: "Our Housewarming",
     sub: "We've finally unpacked the boxes — come bless our new space with warmth and good company",
-    date: "2027-01-10", time: "11:00 AM – 3:00 PM", venue: "Villa 14, Palm Meadows",
-    addr: "Whitefield, Bengaluru", host: "Karthik & Divya",
-    dress: "Smart Casual", sched: "11:00 AM Puja · 12:30 PM Lunch",
-    rsvp: "Let us know by Jan 5 · +91 98450 55667", crest: "HOME",
+    date: "2027-01-10", time: "11:00 AM – 3:00 PM", venue: "14 Lakeview Drive",
+    addr: "Springfield, District 4", host: "Jamie & Robin",
+    dress: "Smart Casual", sched: "11:00 AM Welcome · 12:30 PM Lunch",
+    rsvp: "Let us know by Jan 5 · +1 555 010 9012", crest: "HOME",
     bg: { ...PN[17], t: "p" }, key: "ip17", hFont: "Fraunces", bFont: "Plus Jakarta Sans",
     hCol: "#2b1a13", tCol: "#574338", aCol: "#e07a5f", layout: "editorial", div: "line", foil: "none",
     border: { style: "solid", color: "#e07a5f", opacity: 60, width: 5, radius: 24, pad: 42 }, paper: "cotton", panel: true
@@ -5395,20 +5421,20 @@ const INV_TPLS = {
     eyebrow: "AN INTIMATE EVENING", title: "Winter Cocktail Soirée",
     sub: "Fine conversation, curated music, and a four-course tasting menu under the stars",
     date: "2026-12-30", time: "8:00 PM", venue: "Skyline Rooftop Lounge",
-    addr: "MG Road, Level 18", host: "Vikram Malhotra",
+    addr: "100 Market Street, Level 18", host: "Alex Morgan",
     dress: "Black Tie Optional", sched: "8:00 PM Aperitifs · 9:00 PM Seated Dinner",
-    rsvp: "RSVP Required · vikram@example.com", crest: "2026",
+    rsvp: "RSVP Required · rsvp@example.com", crest: "2026",
     bg: { ...PN[16], t: "p" }, key: "ip16", hFont: "Bodoni Moda", bFont: "Montserrat",
     hCol: "#fef3c7", tCol: "#e2e8f0", aCol: "#fbbf24", layout: "minimal", div: "diamond", foil: "gold",
     border: { style: "artdeco", color: "#d4af37", opacity: 85, width: 3, radius: 0, pad: 48 }, paper: "shimmer", panel: false
   },
   graduation: {
-    eyebrow: "CLASS OF 2026 · CELEBRATION", title: "Siddharth's Graduation",
+    eyebrow: "CLASS OF 2026 · CELEBRATION", title: "Taylor's Graduation",
     sub: "Celebrating years of dedication and the exciting chapter ahead",
     date: "2027-05-22", time: "4:00 PM – 8:00 PM", venue: "University Faculty Club",
-    addr: "Campus North Lawn", host: "The Menon Family",
+    addr: "Campus North Lawn", host: "The Parker Family",
     dress: "Smart Formal", sched: "4:00 PM Photos · 5:00 PM Speeches · 6:00 PM Dinner",
-    rsvp: "RSVP by May 10 · menonfamily@example.com", crest: "2026",
+    rsvp: "RSVP by May 10 · rsvp@example.com", crest: "2026",
     bg: { t: "g", c: ["#134e3a", "#0a2e22"], a: 135 }, key: "ig5", hFont: "Libre Baskerville", bFont: "Inter",
     hCol: "#fefce8", tCol: "#d1fae5", aCol: "#fde68a", layout: "classic", div: "line", foil: "silver",
     border: { style: "double", color: "#fde68a", opacity: 75, width: 4, radius: 14, pad: 44 }, paper: "linen", panel: false
@@ -5744,8 +5770,7 @@ function applyInvSnapshot(snapStr, syncFn) {
 }
 
 /* Pure-JS Standard QR Code Generator (Byte Mode, ECC Level M, Versions 1..10) */
-// [ecPerBlock, g1Blocks, g1DataCw, g2Blocks, g2DataCw] for ECC Level M (Versions 1..10)
-const QR_EC_M = [null,[10,1,16,0,0],[16,1,28,0,0],[26,1,44,0,0],[18,2,32,0,0],[24,2,43,0,0],[16,4,27,0,0],[18,4,31,0,0],[22,2,38,2,39],[22,3,36,2,37],[26,4,43,1,44]];
+const QR_EC_M = [null,[10,16],[16,28],[26,44],[18,32,2],[24,43,2],[16,27,4],[18,31,4],[22,38,4],[22,36,5],[26,43,5]];
 const QR_CAP_M = [0,14,26,42,62,84,106,122,152,180,213];
 const QR_ALIGN = [null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
 const GF_EXP = new Uint8Array(512), GF_LOG = new Uint8Array(256);
@@ -5786,9 +5811,9 @@ function generateQRMatrix(text) {
   while (ver <= 10 && bytes.length > QR_CAP_M[ver]) ver++;
   if (ver > 10) return null;
   const ecInfo = QR_EC_M[ver];
-  const [ecPerBlock, g1Count, g1Data, g2Count, g2Data] = ecInfo;
-  const numBlocks = g1Count + g2Count;
-  const dataCwTotal = g1Count * g1Data + g2Count * g2Data;
+  const ecPerBlock = ecInfo[0], totalCw = ecInfo[1] * (ecInfo[2] || 1);
+  const numBlocks = ecInfo[2] || 1;
+  const dataCwTotal = totalCw - ecPerBlock * numBlocks;
 
   const bits = [];
   const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
@@ -5806,17 +5831,18 @@ function generateQRMatrix(text) {
   const padBytes = [0xec, 0x11];
   for (let i = 0; dataCw.length < dataCwTotal; i++) dataCw.push(padBytes[i % 2]);
 
+  const smallLen = Math.floor(dataCwTotal / numBlocks), extra = dataCwTotal % numBlocks;
   const dBlocks = [], eBlocks = [];
   let off = 0;
   for (let b = 0; b < numBlocks; b++) {
-    const len = b < g1Count ? g1Data : g2Data;
+    const len = smallLen + (b >= numBlocks - extra ? 1 : 0);
     const blk = new Uint8Array(dataCw.slice(off, off + len));
     off += len;
     dBlocks.push(blk);
     eBlocks.push(rsRemainder(blk, ecPerBlock));
   }
   const finalCw = [];
-  const maxD = Math.max(g1Data, g2Data);
+  const maxD = smallLen + (extra ? 1 : 0);
   for (let i = 0; i < maxD; i++) for (const blk of dBlocks) if (i < blk.length) finalCw.push(blk[i]);
   for (let i = 0; i < ecPerBlock; i++) for (const blk of eBlocks) finalCw.push(blk[i]);
 
@@ -5881,11 +5907,11 @@ function generateQRMatrix(text) {
     let fRem = fmtRaw << 10;
     for (let i = 14; i >= 10; i--) if ((fRem >> i) & 1) fRem ^= (0x537 << (i - 10));
     const fmt = ((fmtRaw << 10) | fRem) ^ 0x5412;
-    for (let i = 0; i <= 5; i++) { g[8][i] = (fmt >> (14 - i)) & 1; g[N - 1 - i][8] = (fmt >> (14 - i)) & 1; }
-    g[8][7] = (fmt >> 8) & 1; g[8][8] = (fmt >> 7) & 1; g[7][8] = (fmt >> 6) & 1;
-    g[N - 7][8] = (fmt >> 8) & 1;
-    for (let i = 7; i < 15; i++) g[8][N - 15 + i] = (fmt >> (14 - i)) & 1;
-    for (let i = 9; i < 15; i++) g[14 - i][8] = (fmt >> (14 - i)) & 1;
+    for (let i = 0; i <= 5; i++) { g[8][i] = (fmt >> i) & 1; g[N - 1 - i][8] = (fmt >> i) & 1; }
+    g[8][7] = (fmt >> 6) & 1; g[8][8] = (fmt >> 7) & 1; g[7][8] = (fmt >> 8) & 1;
+    g[N - 7][8] = (fmt >> 6) & 1;
+    for (let i = 7; i < 15; i++) g[8][N - 15 + i] = (fmt >> i) & 1;
+    for (let i = 9; i < 15; i++) g[14 - i][8] = (fmt >> i) & 1;
 
     let pen = 0, dark = 0;
     for (let r = 0; r < N; r++) {
@@ -6253,13 +6279,7 @@ function renderInvitation(hideGuides = false, forPrintBleed = false) {
       c.lineTo(x0 + nt, y0 + h0); c.arc(x0, y0 + h0, nt, 0, -Math.PI * 0.5, true);
       c.lineTo(x0, y0 + nt); c.arc(x0, y0, nt, Math.PI * 0.5, 0, true); c.closePath();
     } else if (layDef.shape === "scallop") {
-      const sr = 18 * uMin, step = sr * 2;
-      c.moveTo(x0, y0);
-      for (let sx = x0; sx < x0 + w0 - sr; sx += step) c.arc(sx + sr, y0, sr, Math.PI, 0, true);
-      for (let sy = y0; sy < y0 + h0 - sr; sy += step) c.arc(x0 + w0, sy + sr, sr, -Math.PI * 0.5, Math.PI * 0.5, true);
-      for (let sx = x0 + w0; sx > x0 + sr; sx -= step) c.arc(sx - sr, y0 + h0, sr, 0, Math.PI, true);
-      for (let sy = y0 + h0; sy > y0 + sr; sy -= step) c.arc(x0, sy - sr, sr, Math.PI * 0.5, -Math.PI * 0.5, true);
-      c.closePath();
+      c.roundRect(x0, y0, w0, h0, 36 * uMin);
     } else {
       c.roundRect(x0, y0, w0, h0, Math.max(8, invSt.border.radius * uMin));
     }
@@ -6313,32 +6333,6 @@ function renderInvitation(hideGuides = false, forPrintBleed = false) {
       c.lineTo(W / 2, ins + 38 * uMin); c.lineTo(W / 2 - 12 * uMin, ins + 26 * uMin); c.closePath(); c.fill();
     } else if (layDef.accent === "mid_rule") {
       c.globalAlpha = 0.35; c.beginPath(); c.moveTo(ins + 40 * uMin, H / 2); c.lineTo(ins + pw - 40 * uMin, H / 2); c.stroke();
-    } else if (layDef.accent === "inner_arch") {
-      c.globalAlpha = 0.55;
-      const gPad = 20 * uMin, ix = ins + gPad, iy = ins + gPad, iw = pw - gPad * 2, ih = ph - gPad * 2, ir = iw / 2;
-      c.beginPath(); c.moveTo(ix, iy + ih); c.lineTo(ix, iy + ir * 0.65);
-      c.arc(ix + iw / 2, iy + ir * 0.65, ir, Math.PI, 0, false);
-      c.lineTo(ix + iw, iy + ih); c.closePath(); c.stroke();
-    } else if (layDef.accent === "top_arch_bar") {
-      c.globalAlpha = 0.22;
-      c.beginPath(); c.arc(W / 2, ins + 78 * uMin, 90 * uMin, Math.PI, 0, false); c.fill();
-      c.globalAlpha = 0.7;
-      c.beginPath(); c.arc(W / 2, ins + 78 * uMin, 90 * uMin, Math.PI, 0, false); c.stroke();
-    } else if (layDef.accent === "top_ribbon") {
-      c.globalAlpha = 0.22;
-      const rw = pw * 0.52, rx0 = W / 2 - rw / 2, ry0 = ins + 18 * uMin, rh = 34 * uMin;
-      c.beginPath(); c.moveTo(rx0, ry0); c.lineTo(rx0 + rw, ry0); c.lineTo(rx0 + rw - 14 * uMin, ry0 + rh / 2);
-      c.lineTo(rx0 + rw, ry0 + rh); c.lineTo(rx0, ry0 + rh); c.lineTo(rx0 + 14 * uMin, ry0 + rh / 2);
-      c.closePath(); c.fill();
-    } else if (layDef.accent === "top_tint") {
-      c.globalAlpha = 0.14; c.fillRect(ins, ins, pw, ph * 0.30);
-    } else if (layDef.accent === "crosshair") {
-      c.globalAlpha = 0.35;
-      const cl = 26 * uMin;
-      [[ins + 24 * uMin, ins + 24 * uMin], [ins + pw - 24 * uMin, ins + 24 * uMin],
-       [ins + 24 * uMin, ins + ph - 24 * uMin], [ins + pw - 24 * uMin, ins + ph - 24 * uMin]].forEach(([cx, cy]) => {
-        c.beginPath(); c.moveTo(cx - cl, cy); c.lineTo(cx + cl, cy); c.moveTo(cx, cy - cl); c.lineTo(cx, cy + cl); c.stroke();
-      });
     }
     c.restore();
   }
@@ -6774,7 +6768,7 @@ function initInvitationCanvasInteraction() {
   const invHitHandle = pt => {
     const b = invSelectedEl ? invLastBoxes[invSelectedEl] : null;
     if (!b) return false;
-    return Math.hypot(pt.x - (b.x + b.w), pt.y - (b.y + b.h)) <= 56;
+    return Math.hypot(pt.x - (b.x + b.w), pt.y - (b.y + b.h)) <= 42;
   };
   const invHitElement = pt => {
     for (let i = INV_EL_KEYS.length - 1; i >= 0; i--) {
@@ -6955,22 +6949,6 @@ function parseInvTimeRange(dateIso, timeText) {
 function initInvitationStudio() {
   initInvitationCanvasInteraction();
 
-  // Section Switcher
-  $("#sectionNav").onclick = e => {
-    const b = e.target.closest("button[data-sec]");
-    if (!b) return;
-    const sec = b.dataset.sec;
-    $$("#sectionNav button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
-    $("#wishSection").hidden = sec !== "wish";
-    $("#invitationSection").hidden = sec !== "invite";
-    if (sec === "invite") {
-      loadAllGoogleFontsBatched();
-      ensureFontLoaded(invSt.hFont).then(() => renderInvitation());
-      ensureFontLoaded(invSt.bFont).then(() => renderInvitation());
-      renderInvitation();
-    }
-  };
-
   // Split-Screen Editor Mode Switcher (Event Details vs Design & Style)
   $("#invEditorMode").onclick = e => {
     const b = e.target.closest("button[data-imode]");
@@ -7016,7 +6994,7 @@ function initInvitationStudio() {
         out += `<button type="button" class="inv-font-opt" role="option" data-fname="${f.name}" aria-pressed="${pressed}"><span class="fn-sample" style="font-family:'${f.name}',${f.fb}">${f.name}</span><span class="fn-tag">${grp.split(" ")[0]}</span></button>`;
       });
     });
-    listEl.innerHTML = out || '<div style="padding:12px;text-align:center;color:var(--mute);font-size:12.5px">No matching fonts found</div>';
+    listEl.innerHTML = out || '<div style="padding:12px;text-align:center;color:var(--mute);background:var(--panel);font-size:12.5px">No matching fonts found</div>';
   }
 
   $("#invFontTargets").onclick = e => {
@@ -7421,7 +7399,7 @@ function initInvitationStudio() {
     renderInvitation();
     const w = window.open("", "_blank");
     if (w) {
-      w.document.write(`<!doctype html><html><head><title>Print Invitation</title><style>body{margin:0;display:grid;place-items:center;min-height:100vh;background:#fff}img{max-width:100%;max-height:100vh;object-fit:contain}@media print{body{margin:0}img{width:100%;height:auto}}</style></head><body><img src="${dataUrl}" onload="window.print()"></body></html>`);
+      w.document.write(`<!doctype html><html><head><title>Print Invitation</title><style>body{margin:0;display:grid;place-items:center;min-height:100vh;background:#fff}img{max-width:100%;max-height:100vh;object-fit:contain}@media print{body{margin:0}img{width:100%;height:auto}}</style></head><body><img src="${dataUrl}" alt="Invitation preview" onload="window.print()"></body></html>`);
       w.document.close();
     } else {
       window.print();
@@ -7577,6 +7555,9 @@ window.addEventListener("DOMContentLoaded", () => { init(); initInvitationStudio
     const stage = $("#wcStudioStage");
     const wishSec = $("#wishSection");
     const invSec = $("#invitationSection");
+    const surpriseSec = $("#surpriseSection");
+    const secEls = { wish: wishSec, invite: invSec, surprise: surpriseSec };
+    const secOrder = ["wish", "invite", "surprise"];
     let currentSec = "wish";
     let secToken = 0;
     let invPrewarmed = false;
@@ -7610,8 +7591,9 @@ window.addEventListener("DOMContentLoaded", () => { init(); initInvitationStudio
 
       const token = ++secToken;
       const goingInvite = targetSec === "invite";
-      const outEl = goingInvite ? wishSec : invSec;
-      const inEl = goingInvite ? invSec : wishSec;
+      const outEl = secEls[currentSec] || wishSec;
+      const inEl = secEls[targetSec] || wishSec;
+      const dx = secOrder.indexOf(targetSec) > secOrder.indexOf(currentSec) ? 44 : -44;
       currentSec = targetSec;
 
       const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -7625,8 +7607,10 @@ window.addEventListener("DOMContentLoaded", () => { init(); initInvitationStudio
           ensureFontLoaded(invSt.hFont).then(() => renderInvitation());
           ensureFontLoaded(invSt.bFont).then(() => renderInvitation());
           renderInvitation();
-        } else {
+        } else if (targetSec === "wish") {
           redraw();
+        } else if (targetSec === "surprise" && window.wcSurpriseRefresh) {
+          window.wcSurpriseRefresh();
         }
         refreshAllGlides();
         return;
@@ -7639,14 +7623,15 @@ window.addEventListener("DOMContentLoaded", () => { init(); initInvitationStudio
       stage.style.height = "";
 
       const startH = outEl.offsetHeight;
-      const dx = goingInvite ? 44 : -44;
 
       // Make sure incoming canvas is already painted before animating
       if (goingInvite && !invPrewarmed) {
         invPrewarmed = true;
         renderInvitation();
-      } else if (!goingInvite) {
+      } else if (targetSec === "wish") {
         redraw();
+      } else if (targetSec === "surprise" && window.wcSurpriseRefresh) {
+        window.wcSurpriseRefresh();
       }
 
       // Lock stage height and overlap both studios simultaneously using GPU-only transform + opacity
@@ -7696,8 +7681,10 @@ window.addEventListener("DOMContentLoaded", () => { init(); initInvitationStudio
             ensureFontLoaded(invSt.hFont).then(() => renderInvitation());
             ensureFontLoaded(invSt.bFont).then(() => renderInvitation());
             renderInvitation();
-          } else {
+          } else if (targetSec === "wish") {
             redraw();
+          } else if (targetSec === "surprise" && window.wcSurpriseRefresh) {
+            window.wcSurpriseRefresh();
           }
           refreshAllGlides();
         }, 490);
@@ -8207,7 +8194,7 @@ window.addEventListener("DOMContentLoaded", () => { init(); initInvitationStudio
       qm.innerHTML =
         '<button type="button" class="wc-fs-btn ' + (st.fmt === "post" ? "active" : "") + '" data-fsfmt="post">🖼️ Post</button>' +
         '<button type="button" class="wc-fs-btn ' + (st.fmt === "story" ? "active" : "") + '" data-fsfmt="story">📱 Story</button>' +
-        '<button type="button" class="wc-fs-btn ' + (isMotion ? "active" : "") + '" data-fsfmt="motion">🎬 Video / GIF</button>';
+        '<button type="button" class="wc-fs-btn ' + (isMotion ? "active" : "") + '" data-fsfmt="motion">Video / GIF</button>';
       qm.onclick = e => {
         const b = e.target.closest("button[data-fsfmt]");
         if (!b) return;
@@ -8217,12 +8204,11 @@ window.addEventListener("DOMContentLoaded", () => { init(); initInvitationStudio
         setTimeout(applyFsCanvasZoom, 30);
       };
       ex.innerHTML = isMotion
-        ? '<button type="button" class="wc-fs-btn primary" id="wcFsExpVid">⬇ Video</button><button type="button" class="wc-fs-btn" id="wcFsExpGif">⬇ GIF</button><button type="button" class="wc-fs-btn" id="wcFsExpShareMotion">📤 Share</button>'
-        : '<button type="button" class="wc-fs-btn" id="wcFsExpCopy">📋 Copy</button><button type="button" class="wc-fs-btn" id="wcFsExpShare">📤 Share</button><button type="button" class="wc-fs-btn primary" id="wcFsExpPng">⬇ PNG</button>';
+        ? '<button type="button" class="wc-fs-btn primary" id="wcFsExpVid">⬇ Video</button><button type="button" class="wc-fs-btn" id="wcFsExpGif">⬇ GIF</button><button type="button" class="wc-fs-btn" id="wcFsExpShare"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v8h14v-8"/></svg> Share</button>'
+        : '<button type="button" class="wc-fs-btn" id="wcFsExpCopy">📋 Copy</button><button type="button" class="wc-fs-btn" id="wcFsExpShare"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v8h14v-8"/></svg> Share</button><button type="button" class="wc-fs-btn primary" id="wcFsExpPng">⬇ PNG</button>';
       if ($("#wcFsExpPng")) $("#wcFsExpPng").onclick = () => $("#dlPng").click();
       if ($("#wcFsExpCopy")) $("#wcFsExpCopy").onclick = () => $("#copyImgBtn").click();
       if ($("#wcFsExpShare")) $("#wcFsExpShare").onclick = () => $("#shareBtn").click();
-      if ($("#wcFsExpShareMotion")) $("#wcFsExpShareMotion").onclick = () => $("#shareBtn").click();
       if ($("#wcFsExpVid")) $("#wcFsExpVid").onclick = () => $("#dlVideo").click();
       if ($("#wcFsExpGif")) $("#wcFsExpGif").onclick = () => $("#dlGif").click();
 
@@ -8249,7 +8235,7 @@ window.addEventListener("DOMContentLoaded", () => { init(); initInvitationStudio
       ex.innerHTML =
         '<button type="button" class="wc-fs-btn" id="wcFsInvCopy">📋 Copy</button>' +
         '<button type="button" class="wc-fs-btn" id="wcFsInvPrint">🖨️ Print</button>' +
-        '<button type="button" class="wc-fs-btn" id="wcFsInvShare">📤 Share</button>' +
+        '<button type="button" class="wc-fs-btn" id="wcFsInvShare"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v8h14v-8"/></svg> Share</button>' +
         '<button type="button" class="wc-fs-btn primary" id="wcFsInvPng">⬇ PNG</button>';
       $("#wcFsInvCopy").onclick = () => $("#invCopyBtn").click();
       $("#wcFsInvPrint").onclick = () => $("#invPrintBtn").click();
@@ -8269,8 +8255,6 @@ window.addEventListener("DOMContentLoaded", () => { init(); initInvitationStudio
       if (!fsActiveStudio) return;
       if (fsActiveStudio === "wish") {
         $("#wcFsStatus").textContent = ($("#exportStatus") && $("#exportStatus").textContent) || "";
-        if ($("#wcFsExpVid")) $("#wcFsExpVid").disabled = !!exporting;
-        if ($("#wcFsExpGif")) $("#wcFsExpGif").disabled = !!exporting;
         if (st.fmt === "motion") {
           const dur = st.mDur || 5;
           const t = st.mPlaying ? ((performance.now() - animStart) / 1000) % dur : 0;
@@ -8438,102 +8422,683 @@ window.addEventListener("DOMContentLoaded", () => { init(); initInvitationStudio
   });
 })();
 
+</script>
+<style id="studio-restyle">
+:root{--bg:#e9ebee;--panel:#f8f9fa;--card:#fff;--ink:#1c2433;--mute:#5d6675;--line:#d5d9df;--soft:#e4e7eb;--stage:#dde0e5;--coral:#a92d4b;--amber:#a92d4b;--chip:#1c2433;--chipink:#fff;--g1:transparent}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12161f;--panel:#1a1f2a;--card:#222835;--ink:#eef0f4;--mute:#a3abba;--line:#333b4a;--soft:#2d3443;--stage:#2a303d;--coral:#d4566f;--amber:#d4566f;--chip:#eef0f4;--chipink:#1c2433;--g1:transparent}}
+:root[data-theme=dark]{--bg:#12161f;--panel:#1a1f2a;--card:#222835;--ink:#eef0f4;--mute:#a3abba;--line:#333b4a;--soft:#2d3443;--stage:#2a303d;--coral:#d4566f;--amber:#d4566f;--chip:#eef0f4;--chipink:#1c2433;--g1:transparent}
+body{background:var(--bg)!important}
+#toggleKeyBtn{white-space:nowrap;border-radius:8px!important}
+.li{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.panel,.mk{border:1px solid var(--line);border-radius:12px!important;box-shadow:none}
+.go,.mob-nav button[aria-selected=true]{background:var(--coral)!important;box-shadow:none!important;border-radius:8px!important}
+.btn,input,select,textarea,.aiw,.seg,.seg button{border-radius:8px!important}
+h1 em,h2 em,.splash em{font-style:normal!important;color:inherit!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+.splash{background:var(--bg)!important;color:var(--ink)!important}
+.splash-orb,#splashCanvas{display:none!important}
+.splash-title,.splash-title *,.splash p,.splash p *{background:none!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;text-shadow:none!important;filter:none!important}
+.splash-crest{background:var(--line)!important;box-shadow:none!important}
+.splash-line{background:var(--coral)!important}
+.splash button{color:var(--ink)!important;border-color:var(--line)!important}
+@media(min-width:921px){ #wishSection>div:has(>#maker){display:flex;flex-direction:column;gap:16px;min-width:0} #maker{order:-1;margin-top:0} }
 
-/* =========================================================================
-   WISHCRAFT MOBILE CONTROLLER
-   ========================================================================= */
-(function () {
-  function setMobileView(view) {
-    const wishSec = $("#wishSection");
-    const invSec = $("#invitationSection");
-    const formPanel = $("#wishFormPanel");
-    const wishesPane = $("#wishesPane");
-    const maker = $("#maker");
-    const intro = $(".intro");
-    const stage = $("#wcStudioStage");
+/* Playful layout arrival + tactile main-layout effects */
+@keyframes wcLayoutArrive{
+  from{opacity:0;transform:translateY(var(--distance-md)) scale(.985);filter:blur(var(--blur-small))}
+  to{opacity:1;transform:none;filter:blur(0)}
+}
+@keyframes wcFunQuestionIn{
+  from{opacity:0;transform:translateY(var(--distance-sm));filter:blur(var(--blur-small))}
+  to{opacity:1;transform:none;filter:blur(0)}
+}
+body.wc-layout-ready .top,
+body.wc-layout-ready .intro .ib,
+body.wc-layout-ready .sec-nav,
+body.wc-layout-ready .wc-studio-stage > .wrap{
+  animation:wcLayoutArrive var(--duration-slow) var(--ease-smooth-out) both;
+  animation-delay:var(--wc-arrive-delay,0ms);
+}
+body.wc-layout-ready .top{--wc-arrive-delay:40ms}
+body.wc-layout-ready .intro .ib{--wc-arrive-delay:120ms}
+body.wc-layout-ready .sec-nav{--wc-arrive-delay:200ms}
+body.wc-layout-ready .wc-studio-stage > .wrap{--wc-arrive-delay:280ms}
+.intro .ib{position:relative;overflow:hidden}
+.intro .ib::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(420px 180px at 92% -20%,rgba(255,154,77,.26),transparent 70%);
+  transition:opacity var(--duration-smooth) var(--ease-smooth-out);
+}
+.intro .ib:hover::before,.intro .ib:focus-within::before{opacity:1}
+.intro .ib > *{position:relative;z-index:1}
+.feat div{
+  transition:transform var(--duration-quick) var(--ease-smooth-out),
+             border-color var(--duration-quick) var(--ease-smooth-out),
+             box-shadow var(--duration-quick) var(--ease-smooth-out);
+}
+.feat div:hover{
+  transform:translateY(calc(var(--distance-sm) * -1));
+  border-color:var(--coral);box-shadow:0 10px 22px -16px rgba(242,96,58,.7);
+}
+.brand-logo{transition:transform var(--duration-smooth) var(--ease-smooth-out)}
+.top:hover .brand-logo{transform:rotate(-6deg) scale(1.06)}
+.wrap > .panel{
+  transition:transform var(--duration-smooth) var(--ease-smooth-out),
+             box-shadow var(--duration-smooth) var(--ease-smooth-out);
+}
+.wrap > .panel:hover{transform:translateY(-4px);box-shadow:0 22px 44px -30px rgba(43,26,19,.55)}
 
-    if (stage) {
-      stage.classList.remove("wc-transitioning");
-      stage.style.height = "";
+/* Fun question card: ask, answer, add to the personal touches field */
+.wc-fun{
+  position:relative;overflow:hidden;margin:14px 0 4px;padding:14px 15px;
+  border:1.5px solid var(--line);border-radius:18px;
+  background:radial-gradient(150px 90px at 100% 0%,rgba(255,154,77,.2),transparent 72%),
+             linear-gradient(140deg,var(--card),var(--panel));
+  transition:transform var(--duration-quick) var(--ease-smooth-out),
+             border-color var(--duration-quick) var(--ease-smooth-out),
+             box-shadow var(--duration-quick) var(--ease-smooth-out);
+}
+.wc-fun::after{
+  content:"";position:absolute;width:140px;height:140px;right:-52px;top:-64px;
+  border-radius:50%;pointer-events:none;opacity:.45;
+  background:radial-gradient(circle,var(--amber),transparent 68%);
+  filter:blur(var(--blur-small));
+}
+.wc-fun:hover,.wc-fun:focus-within{
+  transform:translateY(-2px);border-color:var(--coral);
+  box-shadow:0 16px 32px -26px rgba(242,96,58,.85);
+}
+.wc-fun-head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wc-fun-kicker{
+  color:var(--coral);font-size:11px;font-weight:800;
+  letter-spacing:.11em;text-transform:uppercase;
+}
+.wc-fun-shuffle{
+  border:0;background:transparent;color:var(--mute);font-size:12px;font-weight:700;
+  padding:4px 6px;border-radius:999px;
+  transition:color var(--duration-quick) var(--ease-smooth-out),background-color var(--duration-quick) var(--ease-smooth-out);
+}
+.wc-fun-shuffle:hover{color:var(--coral);background:var(--soft)}
+.wc-fun-q{
+  position:relative;z-index:1;margin:9px 0 11px;min-height:2.7em;
+  color:var(--ink);font:600 15px/1.35 Fraunces,Georgia,serif;
+}
+.wc-fun-q.wc-fun-flip{animation:wcFunQuestionIn var(--duration-smooth) var(--ease-smooth-out) both}
+.wc-fun-row{position:relative;z-index:1;display:flex;gap:8px}
+.wc-fun-input{
+  flex:1;min-width:0;border:1.5px solid var(--line);background:var(--card);
+  border-radius:12px!important;padding:9px 11px;font-size:13px;
+  transition:border-color var(--duration-quick) var(--ease-smooth-out),
+             box-shadow var(--duration-quick) var(--ease-smooth-out);
+}
+.wc-fun-input:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(242,96,58,.16)}
+.wc-fun-add{
+  flex:none;border:0;border-radius:12px;padding:9px 12px;
+  background:var(--chip);color:var(--chipink);font-size:12.5px;font-weight:700;
+  transition:transform var(--duration-quick) var(--ease-smooth-out),
+             box-shadow var(--duration-quick) var(--ease-smooth-out);
+}
+.wc-fun-add:hover{transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(43,26,19,.75)}
+.wc-fun-add:active{transform:scale(.98)}
+.wc-fun-status{
+  position:relative;z-index:1;margin:7px 0 0;min-height:16px;
+  color:var(--mute);font-size:11.5px;
+}
+.wc-fun-dots{position:relative;z-index:1;display:flex;gap:4px;margin-top:7px}
+.wc-fun-dot{
+  width:5px;height:5px;border-radius:50%;background:var(--line);
+  transition:background-color var(--duration-quick) var(--ease-smooth-out),
+             transform var(--duration-quick) var(--ease-smooth-out);
+}
+.wc-fun-dot.on{background:var(--coral);transform:scale(1.5)}
+@media(prefers-reduced-motion:reduce){
+  body.wc-layout-ready .top,body.wc-layout-ready .intro .ib,
+  body.wc-layout-ready .sec-nav,body.wc-layout-ready .wc-studio-stage > .wrap,
+  .wc-fun-q.wc-fun-flip{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+  .intro .ib::before{opacity:0!important}
+  .feat div:hover,.wrap > .panel:hover,.top:hover .brand-logo,
+  .wc-fun:hover,.wc-fun:focus-within,.wc-fun-add:hover,.wc-fun-add:active{transform:none!important}
+}
+
+/* Surprise Page Studio — three-font system: DM Sans / Fraunces / Pacifico */
+#surpriseSection{max-width:1280px;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:28px;align-items:start}
+#surpriseSection h2 em{font-style:normal;color:var(--coral)}
+.sp-kicker{color:var(--coral);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.sp-shuffle{margin-top:10px;font-size:12px;padding:7px 12px}
+.sp-step{padding-top:16px;margin-top:16px;border-top:1px dashed var(--line)}
+.sp-step h3{display:flex;align-items:center;gap:9px;margin:0 0 10px;font:600 16px/1.2 Fraunces,Georgia,serif}
+.sp-step h3 span{width:24px;height:24px;flex:none;border-radius:50%;background:var(--chip);color:var(--chipink);display:grid;place-items:center;font:700 12px "DM Sans",sans-serif}
+.sp-detail{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.sp-detail summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--ink)}
+.sp-detail .in{font-size:13px;padding:9px 11px}
+.sp-themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sp-theme{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px;font-size:11.5px;font-weight:600;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px;transition:border-color var(--duration-quick) var(--ease-smooth-out),transform var(--duration-quick) var(--ease-smooth-out)}
+.sp-theme i{display:block;height:22px;border-radius:8px}
+.sp-theme:hover{transform:translateY(-2px)}
+.sp-theme[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 2px rgba(242,96,58,.16)}
+.sp-block-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.sp-block-toggle,.sp-game-btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;font-size:12px;font-weight:600;text-align:left;min-height:38px;transition:border-color var(--duration-quick) var(--ease-smooth-out),background-color var(--duration-quick) var(--ease-smooth-out)}
+.sp-block-toggle[aria-pressed=true],.sp-game-btn[aria-pressed=true]{border-color:var(--coral);background:var(--soft)}
+.sp-game-buttons{display:flex;flex-wrap:wrap;gap:7px}
+.sp-game-btn{min-height:36px}
+.sp-wish-status{margin:6px 0 0;font-size:11.5px;color:var(--mute)}
+.sp-wish-list{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:5px}
+.sp-wish-list li{background:var(--soft);border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.4}
+.sp-share-tile{width:132px;height:132px;border-radius:14px;margin-top:10px;background:#fff}
+
+.sp-preview-col{position:sticky;top:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sp-preview-head{width:min(100%,720px);display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.sp-preview-head h3{margin:2px 0 0;font:600 17px/1.2 Fraunces,Georgia,serif}
+.sp-live-pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:11px;color:var(--mute);white-space:nowrap}
+.sp-tablet{--sp-bg-1:#201432;--sp-bg-2:#4b2353;--sp-ink:#fff4ff;--sp-accent:#ffb3d9;--sp-glow:rgba(255,179,217,.38);width:min(100%,720px);height:min(620px,76vh);min-height:480px;border-radius:30px;padding:14px;background:#17131c;box-shadow:0 24px 50px -22px rgba(0,0,0,.65);position:relative;transition:box-shadow var(--duration-smooth) var(--ease-smooth-out)}
+.sp-camera{position:absolute;top:17px;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 0 0 3px rgba(0,0,0,.28);z-index:3}
+.sp-screen{position:relative;height:100%;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,var(--sp-bg-1),var(--sp-bg-2));color:var(--sp-ink);display:flex;flex-direction:column}
+.sp-screen::before{content:"";position:absolute;inset:-40% -30% auto;height:260px;background:radial-gradient(circle,var(--sp-glow),transparent 68%);pointer-events:none}
+.sp-browser{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 18px 8px;font:600 10.5px "DM Sans",sans-serif;opacity:.8}
+.sp-scroll{position:relative;z-index:1;flex:1;overflow-y:auto;padding:34px 16px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:12px;scrollbar-width:thin}
+.sp-card{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);border-radius:20px;padding:13px 14px;font-size:12.5px;line-height:1.45;backdrop-filter:blur(6px);transition:opacity var(--duration-quick) var(--ease-smooth-out),transform var(--duration-quick) var(--ease-smooth-out)}
+.sp-card b{display:block;margin-bottom:7px;font:700 12px "DM Sans",sans-serif;letter-spacing:.02em}
+.sp-card[hidden]{display:none!important}
+.sp-small{font-size:11px;opacity:.82;margin:6px 0 0}
+.sp-hello{display:block;font:400 28px/1 Pacifico,cursive;color:var(--sp-accent)}
+.sp-hero{grid-column:1/-1;text-align:center;padding:20px 14px}
+.sp-mascot{display:block;font-size:30px;line-height:1.2;animation:spFloat 3.2s ease-in-out infinite}
+@keyframes spFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.sp-hero h3{margin:6px 0;font:600 24px/1.1 Fraunces,Georgia,serif}
+.sp-from{display:block;font-size:11px;opacity:.78}
+.sp-mini-btn{border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.13);color:var(--sp-ink);border-radius:999px;padding:7px 12px;min-height:32px;font:700 11.5px "DM Sans",sans-serif;transition:background-color var(--duration-quick) var(--ease-smooth-out),color var(--duration-quick) var(--ease-smooth-out)}
+.sp-mini-btn:hover{background:var(--sp-accent);color:#1a1020}
+.sp-song{display:flex;align-items:center;gap:8px;border-radius:12px;background:rgba(255,255,255,.12);padding:9px 11px;font-size:11.5px}
+.sp-song span:first-child{font-size:18px;color:var(--sp-accent)}
+.sp-card ul{padding-left:18px;margin:0}
+.sp-card li{margin:3px 0}
+.sp-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sp-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.sp-count{font:600 22px/1.2 Fraunces,Georgia,serif;color:var(--sp-accent)}
+.sp-cake{position:relative;width:112px;height:52px;margin:6px auto 14px;background:linear-gradient(#ffd9e6,#ef8fb3);border-radius:6px 6px 14px 14px}
+.sp-cake span{position:absolute;top:0;left:0;right:0;height:12px;background:#fff5fa;border-radius:6px 6px 10px 10px}
+.sp-cake i{position:absolute;top:-17px;width:4px;height:17px;background:#fff;border-radius:2px}
+.sp-cake i:nth-child(1){left:22px}.sp-cake i:nth-child(2){left:44px}.sp-cake i:nth-child(3){left:66px}.sp-cake i:nth-child(4){left:88px}
+.sp-cake i::after{content:"";position:absolute;top:-9px;left:-2px;width:8px;height:11px;border-radius:50%;background:#ffd166;box-shadow:0 0 10px #ffd166;transition:opacity var(--duration-quick) var(--ease-smooth-out),transform var(--duration-quick) var(--ease-smooth-out)}
+.sp-cake.blown i::after{opacity:0;transform:scale(.2)}
+.sp-comfort{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.sp-comfort span{border-radius:12px;background:rgba(255,255,255,.12);padding:10px 6px;text-align:center;font-size:10.5px;min-height:44px;display:grid;place-items:center;transition:background-color var(--duration-quick) var(--ease-smooth-out),color var(--duration-quick) var(--ease-smooth-out)}
+.sp-comfort span:hover,.sp-comfort span:focus-visible{background:var(--sp-accent);color:#1a1020}
+
+.sp-game-layer{position:absolute;inset:0;z-index:5;background:linear-gradient(160deg,var(--sp-bg-1),var(--sp-bg-2));padding:44px 14px 16px;display:flex;flex-direction:column}
+.sp-game-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 13px Fraunces,Georgia,serif}
+.sp-game-close{border:1px solid rgba(255,255,255,.3);background:transparent;color:var(--sp-ink);border-radius:999px;padding:5px 10px;font:600 11px "DM Sans",sans-serif}
+.sp-game-stage{position:relative;flex:1;margin-top:10px;border:1px dashed rgba(255,255,255,.3);border-radius:18px;overflow:hidden}
+.sp-game-status{min-height:18px;margin:8px 0 0;font-size:11.5px;color:var(--sp-ink)}
+.sp-balloon,.sp-catch{position:absolute;border:0;background:transparent;min-width:44px;min-height:44px;font-size:30px;line-height:1}
+.sp-balloon.popped{opacity:0;transform:scale(.35);pointer-events:none;transition:opacity var(--duration-quick) var(--ease-smooth-out),transform var(--duration-quick) var(--ease-smooth-out)}
+.sp-match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;height:100%}
+.sp-match{aspect-ratio:1;border:0;border-radius:12px;background:var(--sp-accent);color:#1a1020;font-size:22px}
+.sp-match:not(.flipped){background:rgba(255,255,255,.2);color:transparent}
+.sp-wheel{width:min(170px,60%);aspect-ratio:1;border-radius:50%;margin:22px auto;background:conic-gradient(#ffb3d9 0 25%,#ffd166 25% 50%,#9be7c4 50% 75%,#a9c7ff 75%);border:5px solid rgba(255,255,255,.6);position:relative;transition:transform var(--duration-slow) var(--ease-smooth-out)}
+.sp-wheel::after{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent;border-top:16px solid #fff}
+.sp-wheel-label{position:absolute;inset:0;display:grid;place-items:center;font:700 13px "DM Sans",sans-serif;color:#1a1020}
+.sp-scratch-wrap{position:absolute;inset:16px;display:grid;place-items:center;text-align:center;font:600 16px/1.4 Fraunces,Georgia,serif;color:var(--sp-ink)}
+.sp-scratch-wrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+
+.sp-lock-layer{position:absolute;inset:0;z-index:6;background:rgba(12,8,18,.88);display:grid;place-items:center;padding:20px;backdrop-filter:blur(10px)}
+.sp-lock-card{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);border-radius:20px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#fff}
+.sp-lock-card strong{font:600 18px Fraunces,Georgia,serif}
+.sp-lock-card .in{background:#fff;color:#1a1020}
+.sp-lock-card .sp-mini-btn{width:100%}
+@media(max-width:920px){#surpriseSection{grid-template-columns:1fr}.sp-preview-col{position:static;order:-1}}
+@media(max-width:620px){.sp-scroll{grid-template-columns:1fr}.sp-hero{grid-column:auto}}
+@media(max-width:420px){.sp-themes{grid-template-columns:repeat(2,1fr)}.sp-tablet{height:560px;min-height:0}}
+@media(prefers-reduced-motion:reduce){.sp-mascot{animation:none!important}.sp-tablet,.sp-card,.sp-mini-btn,.sp-theme,.sp-block-toggle,.sp-game-btn,.sp-wheel{transition:none!important}}
+</style>
+<script>document.querySelectorAll('#tones button,#quickThemes button').forEach(b=>b.childNodes.forEach(n=>{if(n.nodeType===3)n.textContent=n.textContent.replace(/^\s*[\p{Extended_Pictographic}\uFE0F\u200D]+\s*/u,'')}));</script>
+<script>
+/* Surprise Page Studio — local, generic, three-font experience. */
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const root = $("#surpriseSection");
+  if (!root) return;
+
+  const STORE = "wc-surprise-v1";
+  const RELATIONS = {
+    partner:  { label: "Partner",         mascot: "💞", prize: "a private encore", line: "A little place for someone who feels like home." },
+    friend:   { label: "Friend",          mascot: "🎉", prize: "a silly trophy",    line: "A little place for the person who makes things brighter." },
+    family:   { label: "Family",          mascot: "🏡", prize: "the best seat",     line: "A little place for the people who make room for you." },
+    colleague:{ label: "Colleague",       mascot: "☕", prize: "a coffee badge",    line: "A little place to say thanks for making days lighter." },
+    someone:  { label: "Someone special", mascot: "✨", prize: "a tiny crown",      line: "A little place built for someone who matters." }
+  };
+  const THEMES = {
+    midnight: { label: "Midnight Bloom", a: "#201432", b: "#4b2353", ink: "#fff4ff", accent: "#ffb3d9", glow: "rgba(255,179,217,.38)" },
+    golden:   { label: "Golden Hour",    a: "#3b1f12", b: "#a65321", ink: "#fff6e8", accent: "#ffd37a", glow: "rgba(255,211,122,.34)" },
+    ocean:    { label: "Ocean Drift",    a: "#08243b", b: "#12607a", ink: "#eafcff", accent: "#7fe3e8", glow: "rgba(127,227,232,.30)" },
+    lavender: { label: "Lavender Sky",   a: "#2b1f4d", b: "#7263b8", ink: "#f5f0ff", accent: "#ddccff", glow: "rgba(221,204,255,.34)" },
+    candy:    { label: "Candy Pop",      a: "#4a1230", b: "#c0367a", ink: "#fff2f8", accent: "#ffb3d4", glow: "rgba(255,179,212,.38)" },
+    ink:      { label: "Ink & Gold",     a: "#101014", b: "#2c2417", ink: "#f8efd8", accent: "#e9c46a", glow: "rgba(233,196,106,.30)" }
+  };
+  const BLOCKS = [
+    ["hero", "✦ Opening"], ["voice", "🎙 Voice note"], ["song", "♫ Song"], ["letter", "✉ Letter"],
+    ["reasons", "♡ Reasons"], ["gallery", "▣ Gallery"], ["countdown", "◷ Countdown"], ["secret", "✧ Secret"],
+    ["future", "⌛ Later note"], ["cake", "☾ Wish cake"], ["comfort", "❍ Comfort cards"], ["envelope", "✉ Sealed note"]
+  ];
+  const GAMES = [["pop", "🎈 Pop"], ["catch", "⭐ Catch"], ["match", "🃏 Match"], ["spin", "🎡 Spin"], ["scratch", "✨ Scratch"]];
+
+  const iso = days => new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
+  const allBlocks = () => BLOCKS.reduce((o, [k]) => (o[k] = true, o), {});
+  const state = {
+    for: "Friend", from: "Someone who cares", occasion: "Just because", relation: "someone", theme: "midnight",
+    blocks: allBlocks(), game: "", date: iso(7), unlock: iso(30), pass: "", wishes: [], galleryUrls: []
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE) || "null");
+    if (saved && typeof saved === "object") {
+      for (const k of ["for", "from", "occasion", "relation", "theme", "date", "unlock"]) {
+        if (typeof saved[k] === "string" && saved[k]) state[k] = saved[k];
+      }
+      if (saved.blocks && typeof saved.blocks === "object") {
+        state.blocks = allBlocks();
+        for (const [k] of BLOCKS) if (typeof saved.blocks[k] === "boolean") state.blocks[k] = saved.blocks[k];
+      }
+      if (Array.isArray(saved.wishes)) state.wishes = saved.wishes.filter(x => typeof x === "string").slice(0, 20);
     }
-    [wishSec, invSec].forEach(el => {
-      if (!el) return;
-      el.classList.remove("wc-sec-layer-out", "wc-sec-layer-in");
-      el.style.transition = "";
-      el.style.transform = "";
-      el.style.opacity = "";
-    });
+  } catch (_) {}
+  if (!RELATIONS[state.relation]) state.relation = "someone";
+  if (!THEMES[state.theme]) state.theme = "midnight";
 
-    $$("#mobNav button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.mview === view)));
+  const save = () => {
+    try {
+      localStorage.setItem(STORE, JSON.stringify({
+        for: state.for, from: state.from, occasion: state.occasion, relation: state.relation,
+        theme: state.theme, blocks: state.blocks, date: state.date, unlock: state.unlock, wishes: state.wishes
+      }));
+    } catch (_) {}
+  };
 
-    if (view === "write") {
-      wishSec.hidden = false;
-      invSec.hidden = true;
-      if (formPanel) formPanel.hidden = false;
-      if (wishesPane) wishesPane.hidden = false;
-      if (maker) maker.hidden = true;
-      if (intro) intro.hidden = false;
-    } else if (view === "card") {
-      wishSec.hidden = false;
-      invSec.hidden = true;
-      if (formPanel) formPanel.hidden = true;
-      if (wishesPane) wishesPane.hidden = true;
-      if (maker) maker.hidden = false;
-      if (intro) intro.hidden = true;
-      redraw();
-    } else if (view === "invite") {
-      wishSec.hidden = true;
-      invSec.hidden = false;
-      if (intro) intro.hidden = true;
-      loadAllGoogleFontsBatched();
-      ensureFontLoaded(invSt.hFont).then(() => renderInvitation());
-      ensureFontLoaded(invSt.bFont).then(() => renderInvitation());
-      renderInvitation();
-    }
-    requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const tablet = $("#spTablet");
+  const scroll = $("#spScroll");
+  let gameTimer = 0;
+
+  function buildControls() {
+    $("#spRelations").innerHTML = Object.keys(RELATIONS).map(k =>
+      `<button type="button" class="chip" data-rel="${k}" aria-pressed="false">${RELATIONS[k].label}</button>`).join("");
+    $("#spThemes").innerHTML = Object.keys(THEMES).map(k => {
+      const t = THEMES[k];
+      return `<button type="button" class="sp-theme" data-theme="${k}" aria-pressed="false"><i style="background:linear-gradient(135deg,${t.a},${t.b})"></i>${t.label}</button>`;
+    }).join("");
+    $("#spBlockGrid").innerHTML = BLOCKS.map(([k, label]) =>
+      `<button type="button" class="sp-block-toggle" data-block="${k}" aria-pressed="false">${label}</button>`).join("");
+    $("#spGameButtons").innerHTML = GAMES.map(([k, label]) =>
+      `<button type="button" class="sp-game-btn" data-game="${k}" aria-pressed="false">${label}</button>`).join("");
   }
 
-  window.addEventListener("DOMContentLoaded", () => {
-    const mobNav = $("#mobNav");
-    if (mobNav) {
-      mobNav.addEventListener("click", e => {
-        const b = e.target.closest("button[data-mview]");
-        if (!b) return;
-        setMobileView(b.dataset.mview);
-      });
-    }
+  function applyTheme() {
+    const t = THEMES[state.theme];
+    tablet.style.setProperty("--sp-bg-1", t.a);
+    tablet.style.setProperty("--sp-bg-2", t.b);
+    tablet.style.setProperty("--sp-ink", t.ink);
+    tablet.style.setProperty("--sp-accent", t.accent);
+    tablet.style.setProperty("--sp-glow", t.glow);
+    $("#spThemeNote").textContent = t.label;
+    $$("#spThemes button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.theme === state.theme)));
+  }
 
-    const introGo = $("#introGo");
-    if (introGo) {
-      introGo.onclick = () => {
-        setMobileView("write");
-        setTimeout(() => {
-          const fp = $("#wishFormPanel");
-          if (fp) fp.scrollIntoView({ behavior: "smooth", block: "start" });
-          $("#rn").focus({ preventScroll: true });
-        }, 60);
+  function setValue(id, value) { const el = $(id); if (el && el.value !== value) el.value = value; }
+
+  function renderText() {
+    const rel = RELATIONS[state.relation];
+    $("#spHeroTitle").textContent = "For " + (state.for || "you");
+    $("#spHeroSub").textContent = rel.line;
+    $("#spHeroFrom").textContent = "from " + (state.from || "someone who cares");
+    $("#spMascot").textContent = rel.mascot;
+    $("#spAdaptNote").textContent = `${rel.label} picks the mascot, words and game prize.`;
+    $("#spOccasion") && setValue("#spOccasion", state.occasion);
+    $("#spScreenUrl").textContent = "surprise.page/" + (state.occasion || "your-link").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "your-link";
+
+    $("#spLetterText").textContent = $("#spLetter").value.trim() || "Write the note you’d want them to keep.";
+    $("#spVoicePreview").textContent = $("#spVoiceText").value.trim().slice(0, 90) || "Write a note and tap play.";
+    const song = $("#spSong").value.trim();
+    $("#spSongChip").textContent = song ? (song.length > 34 ? song.slice(0, 32) + "…" : song) : "Add a song link above";
+    $("#spSecretNote").textContent = $("#spSecret").value.trim() || "A surprise is waiting.";
+    $("#spFutureNote").textContent = $("#spFuture").value.trim() || "A note for a later day.";
+    $("#spUnlockLabel").textContent = state.unlock ? "Opens from " + state.unlock : "Opens on a date you choose";
+    $("#spEnvelopeNote").textContent = "Thanks for being part of the story. More good things are coming.";
+
+    const reasons = $("#spReasons").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 8);
+    const ul = $("#spReasonsList");
+    ul.replaceChildren();
+    (reasons.length ? reasons : ["Add reasons in the controls"]).forEach(text => {
+      const li = document.createElement("li"); li.textContent = text; ul.append(li);
+    });
+  }
+
+  function renderBlocks() {
+    let on = 0;
+    BLOCKS.forEach(([k]) => {
+      const card = root.querySelector(`.sp-block[data-block="${k}"]`);
+      const toggle = root.querySelector(`.sp-block-toggle[data-block="${k}"]`);
+      if (card) card.hidden = !state.blocks[k];
+      if (toggle) toggle.setAttribute("aria-pressed", String(!!state.blocks[k]));
+      if (state.blocks[k]) on += 1;
+    });
+    $("#spLivePill").textContent = on + " of 12 moments on";
+  }
+
+  function tickCountdown() {
+    const el = $("#spCountdown");
+    if (!el) return;
+    const target = state.date ? new Date(state.date + "T00:00:00").getTime() : 0;
+    let diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+    const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+    const m = Math.floor(diff / 60000); diff -= m * 60000;
+    const s = Math.floor(diff / 1000);
+    el.textContent = `${d}d ${h}h ${m}m ${s}s`;
+  }
+
+  function renderWishes() {
+    const list = $("#spWishList");
+    list.replaceChildren();
+    const items = state.wishes.length ? state.wishes : ["No wishes yet. Add the first one above."];
+    items.forEach(text => { const li = document.createElement("li"); li.textContent = text; list.append(li); });
+  }
+
+  function renderShare() {
+    const payload = encodeURIComponent(JSON.stringify({
+      f: state.for, o: state.occasion, t: state.theme,
+      b: BLOCKS.filter(([k]) => state.blocks[k]).map(([k]) => k)
+    }));
+    setValue("#spLink", location.href.split("#")[0] + "#sp=" + payload);
+    drawTile(location.href.split("#")[0] + "#sp=" + payload);
+  }
+
+  function drawTile(text) {
+    const cv = $("#spShareTile"), ctx = cv.getContext("2d");
+    let h = 2166136261;
+    for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+    const n = 11, cell = cv.width / n;
+    ctx.fillStyle = "#2b1a13";
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
+      if ((h >>> 24) % 100 < 44) ctx.fillRect(Math.floor(x * cell), Math.floor(y * cell), Math.ceil(cell), Math.ceil(cell));
+    }
+    const finder = (ox, oy) => {
+      ctx.fillStyle = "#2b1a13"; ctx.fillRect(ox, oy, cell * 3, cell * 3);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(ox + cell, oy + cell, cell, cell);
+    };
+    finder(0, 0); finder(cv.width - cell * 3, 0); finder(0, cv.height - cell * 3);
+  }
+
+  function renderGallery() {
+    const box = $("#spGallery");
+    box.replaceChildren();
+    state.galleryUrls.forEach((src, i) => {
+      const img = document.createElement("img"); img.src = src; img.alt = `Gallery photo ${i + 1}`; box.append(img);
+    });
+    $("#spGalleryHint").textContent = state.galleryUrls.length ? `${state.galleryUrls.length} photo${state.galleryUrls.length === 1 ? "" : "s"} on this page.` : "Add photos in the controls.";
+  }
+
+  function renderAll() {
+    applyTheme(); renderText(); renderBlocks(); renderWishes(); renderShare(); renderGallery(); tickCountdown();
+    $$("#spRelations button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rel === state.relation)));
+    setValue("#spFor", state.for); setValue("#spFrom", state.from);
+    setValue("#spDate", state.date); setValue("#spUnlock", state.unlock);
+  }
+
+  function closeGame() {
+    if (gameTimer) { clearInterval(gameTimer); gameTimer = 0; }
+    $("#spGameLayer").hidden = true;
+    $("#spGameStage").replaceChildren();
+    state.game = "";
+    $$("#spGameButtons button").forEach(b => b.setAttribute("aria-pressed", "false"));
+  }
+
+  function openGame(name) {
+    closeGame();
+    state.game = name;
+    $("#spGameLayer").hidden = false;
+    $("#spGameStage").replaceChildren();
+    const meta = GAMES.find(g => g[0] === name);
+    $("#spGameName").textContent = meta ? meta[1] + " game" : "Mini game";
+    $("#spGameStatus").textContent = "Made just for " + (state.for || "you") + ".";
+    $$("#spGameButtons button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.game === name)));
+    if (name === "pop") gamePop();
+    else if (name === "catch") gameCatch();
+    else if (name === "match") gameMatch();
+    else if (name === "spin") gameSpin();
+    else if (name === "scratch") gameScratch();
+  }
+
+  function gamePop() {
+    const stage = $("#spGameStage");
+    let count = 0;
+    for (let i = 0; i < 8; i++) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "sp-balloon"; b.textContent = "🎈";
+      b.setAttribute("aria-label", "Pop balloon " + (i + 1));
+      b.style.left = (8 + (i % 4) * 22 + Math.random() * 6) + "%";
+      b.style.top = (12 + Math.floor(i / 4) * 42 + Math.random() * 8) + "%";
+      b.onclick = () => {
+        if (b.classList.contains("popped")) return;
+        b.classList.add("popped"); count += 1;
+        $("#spGameStatus").textContent = count === 8 ? `All 8 popped. You win ${RELATIONS[state.relation].prize}!` : `${count}/8 popped — something is tucked inside each one.`;
       };
+      stage.append(b);
     }
+    $("#spGameStatus").textContent = "Tap every balloon to find the surprise.";
+  }
 
-    $("#wishes").addEventListener("click", e => {
-      const b = e.target.closest('button[data-a="card"]');
-      if (b) setTimeout(() => setMobileView("card"), 20);
+  function gameCatch() {
+    const stage = $("#spGameStage"), target = document.createElement("button");
+    let score = 0;
+    target.type = "button"; target.className = "sp-catch"; target.textContent = "⭐";
+    target.setAttribute("aria-label", "Catch the star");
+    const move = () => {
+      target.style.left = (6 + Math.random() * 78) + "%";
+      target.style.top = (8 + Math.random() * 74) + "%";
+    };
+    target.onclick = () => {
+      score += 1;
+      $("#spGameStatus").textContent = score >= 5 ? `Five stars! That earns ${RELATIONS[state.relation].prize}.` : `Caught ${score}. One more for the collection.`;
+      move();
+    };
+    stage.append(target); move();
+    gameTimer = setInterval(move, 700);
+  }
+
+  function gameMatch() {
+    const stage = $("#spGameStage"), wrap = document.createElement("div");
+    const faces = ["✨", "🎉", "💌", "🌙"];
+    const deck = faces.concat(faces).sort(() => Math.random() - 0.5);
+    let first = null, matched = 0, lockBoard = false;
+    wrap.className = "sp-match-grid";
+    deck.forEach(face => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "sp-match"; b.textContent = face;
+      b.setAttribute("aria-label", "Flip a card");
+      b.onclick = () => {
+        if (lockBoard || b.classList.contains("flipped")) return;
+        b.classList.add("flipped");
+        if (!first) { first = b; return; }
+        if (first.textContent === b.textContent) {
+          matched += 1; first.disabled = true; b.disabled = true; first = null;
+          $("#spGameStatus").textContent = matched === 4 ? `Perfect match. Prize: ${RELATIONS[state.relation].prize}.` : "A match. Keep going.";
+        } else {
+          lockBoard = true;
+          const a = first; first = null;
+          setTimeout(() => { a.classList.remove("flipped"); b.classList.remove("flipped"); lockBoard = false; }, 620);
+        }
+      };
+      wrap.append(b);
+    });
+    stage.append(wrap);
+    $("#spGameStatus").textContent = "Flip two cards at a time.";
+  }
+
+  function gameSpin() {
+    const stage = $("#spGameStage");
+    const wheel = document.createElement("div");
+    const label = document.createElement("span");
+    const btn = document.createElement("button");
+    wheel.className = "sp-wheel"; label.className = "sp-wheel-label"; label.textContent = "Spin";
+    btn.type = "button"; btn.className = "sp-mini-btn"; btn.textContent = "Spin the wheel";
+    wheel.append(label); stage.append(wheel, btn);
+    btn.onclick = () => {
+      const turns = 3 + Math.floor(Math.random() * 3), deg = turns * 360 + Math.floor(Math.random() * 360);
+      wheel.style.transform = `rotate(${deg}deg)`;
+      $("#spGameStatus").textContent = "Spinning…";
+      setTimeout(() => {
+        if (state.game !== "spin") return;
+        $("#spGameStatus").textContent = `You landed on ${RELATIONS[state.relation].prize}.`;
+      }, 650);
+    };
+  }
+
+  function gameScratch() {
+    const stage = $("#spGameStage"), wrap = document.createElement("div");
+    const msg = document.createElement("span"), cv = document.createElement("canvas");
+    wrap.className = "sp-scratch-wrap"; msg.textContent = "Surprise! " + RELATIONS[state.relation].prize + " is yours.";
+    cv.setAttribute("aria-label", "Scratch here to reveal the message");
+    wrap.append(msg, cv); stage.append(wrap);
+    const w = Math.max(240, stage.clientWidth - 32), h = Math.max(180, stage.clientHeight - 32);
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#cfc7d4"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.font = "700 14px DM Sans, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("Scratch me", w / 2, h / 2);
+    ctx.globalCompositeOperation = "destination-out";
+    let drawing = false;
+    const scratch = e => {
+      const r = cv.getBoundingClientRect();
+      ctx.beginPath(); ctx.arc((e.clientX - r.left) * (w / r.width), (e.clientY - r.top) * (h / r.height), 18, 0, Math.PI * 2); ctx.fill();
+    };
+    cv.addEventListener("pointerdown", e => { drawing = true; cv.setPointerCapture(e.pointerId); scratch(e); });
+    cv.addEventListener("pointermove", e => { if (drawing) scratch(e); });
+    cv.addEventListener("pointerup", () => { drawing = false; $("#spGameStatus").textContent = "You found the note."; });
+  }
+
+  function bind() {
+    $("#spShuffle").onclick = () => {
+      const themeKeys = Object.keys(THEMES);
+      const relKeys = Object.keys(RELATIONS);
+      state.theme = themeKeys[Math.floor(Math.random() * themeKeys.length)];
+      state.relation = relKeys[Math.floor(Math.random() * relKeys.length)];
+      let count = 0;
+      BLOCKS.forEach(([k]) => {
+        state.blocks[k] = Math.random() > 0.22;
+        if (state.blocks[k]) count += 1;
+      });
+      if (count < 5) BLOCKS.slice(0, 5).forEach(([k]) => { state.blocks[k] = true; });
+      save(); renderAll();
+      $("#spShareStatus").textContent = "A fresh mix is ready. Change anything you like.";
+    };
+    $("#spRelations").onclick = e => {
+      const b = e.target.closest("button[data-rel]"); if (!b) return;
+      state.relation = b.dataset.rel; save(); renderAll();
+    };
+    $("#spThemes").onclick = e => {
+      const b = e.target.closest("button[data-theme]"); if (!b) return;
+      state.theme = b.dataset.theme; save(); applyTheme();
+    };
+    $("#spBlockGrid").onclick = e => {
+      const b = e.target.closest("button[data-block]"); if (!b) return;
+      state.blocks[b.dataset.block] = !state.blocks[b.dataset.block]; save(); renderBlocks(); renderShare();
+    };
+    $("#spGameButtons").onclick = e => {
+      const b = e.target.closest("button[data-game]"); if (!b) return;
+      if (state.game === b.dataset.game) closeGame(); else openGame(b.dataset.game);
+    };
+    $("#spGameClose").onclick = closeGame;
+
+    [["#spFor", "for"], ["#spFrom", "from"], ["#spOccasion", "occasion"]].forEach(([sel, key]) => {
+      $(sel).addEventListener("input", e => { state[key] = e.target.value.trim(); save(); renderText(); renderShare(); });
+    });
+    [["#spDate", "date"], ["#spUnlock", "unlock"]].forEach(([sel, key]) => {
+      $(sel).addEventListener("change", e => { state[key] = e.target.value; save(); renderText(); tickCountdown(); });
+    });
+    ["#spLetter", "#spReasons", "#spVoiceText", "#spSong", "#spSecret", "#spFuture"].forEach(sel => {
+      $(sel).addEventListener("input", () => { renderText(); save(); });
+    });
+    $("#spGalleryInput").addEventListener("change", e => {
+      state.galleryUrls.forEach(u => URL.revokeObjectURL(u));
+      state.galleryUrls = Array.from(e.target.files || []).filter(f => f.type.indexOf("image/") === 0).slice(0, 6).map(f => URL.createObjectURL(f));
+      renderGallery();
+    });
+    $("#spVoicePlay").onclick = () => {
+      const text = $("#spVoiceText").value.trim() || "I just wanted to say hello.";
+      if (!window.speechSynthesis) { $("#spGameStatus").textContent = "Voice playback is not available in this browser."; return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.onstart = () => { $("#spVoicePlay").textContent = "Playing…"; };
+      u.onend = u.onerror = () => { $("#spVoicePlay").textContent = "▶ Play my note"; };
+      window.speechSynthesis.speak(u);
+    };
+    $("#spSecretBtn").onclick = () => {
+      const note = $("#spSecretNote");
+      note.hidden = !note.hidden;
+      $("#spSecretBtn").textContent = note.hidden ? "Tap to reveal" : "Hide the message";
+    };
+    $("#spEnvelope").onclick = () => {
+      const note = $("#spEnvelopeNote");
+      note.hidden = !note.hidden;
+      $("#spEnvelope").textContent = note.hidden ? "✉ Open the envelope" : "✉ Close the envelope";
+    };
+    $("#spBlow").onclick = () => {
+      $("#spCake").classList.add("blown");
+      $("#spBlow").textContent = "Wish made ✓";
+      $("#spGameStatus").textContent = `A wish for ${state.for || "you"} — plus ${RELATIONS[state.relation].prize}.`;
+    };
+    $$(".sp-comfort span").forEach((el, i) => {
+      el.tabIndex = 0;
+      const notes = ["You are enough, exactly as you are.", "This page is a hug in browser form.", "Good things are still ahead."];
+      const show = () => { el.textContent = notes[i]; };
+      el.addEventListener("click", show);
+      el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } });
     });
 
-    setMobileView("write");
-  });
+    $("#spWishAdd").onclick = () => {
+      const input = $("#spWishInput"), text = input.value.trim().replace(/\s+/g, " ").slice(0, 160);
+      if (!text) { $("#spWishStatus").textContent = "Write a wish first — even a few words."; input.focus(); return; }
+      state.wishes.push(text); state.wishes = state.wishes.slice(-20);
+      input.value = ""; save(); renderWishes();
+      $("#spWishStatus").textContent = `${state.wishes.length} wish${state.wishes.length === 1 ? "" : "es"} saved in this browser.`;
+    };
+    $("#spWishInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#spWishAdd").click(); } });
+
+    $("#spLockBtn").onclick = () => {
+      const pass = $("#spPass").value.trim();
+      if (!pass) { $("#spShareStatus").textContent = "Add a password, then lock the preview."; return; }
+      state.pass = pass; $("#spLockLayer").hidden = false;
+      $("#spShareStatus").textContent = "Preview locked. Share the password separately.";
+    };
+    $("#spUnlockBtn").onclick = () => {
+      if ($("#spLockInput").value === state.pass) {
+        $("#spLockLayer").hidden = true; $("#spLockStatus").textContent = "";
+        $("#spShareStatus").textContent = "Unlocked. Welcome in.";
+      } else $("#spLockStatus").textContent = "Not quite. Try again.";
+    };
+    $("#spCopyLink").onclick = async () => {
+      const link = $("#spLink").value;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(link);
+        else { $("#spLink").select(); document.execCommand("copy"); }
+        $("#spShareStatus").textContent = "Preview link copied.";
+      } catch (_) { $("#spShareStatus").textContent = "Select the link and copy it manually."; }
+    };
+  }
+
+  function init() {
+    buildControls();
+    setValue("#spFor", state.for); setValue("#spFrom", state.from); setValue("#spOccasion", state.occasion);
+    setValue("#spDate", state.date); setValue("#spUnlock", state.unlock);
+    bind(); renderAll();
+    setInterval(tickCountdown, 1000);
+  }
+
+  window.wcSurpriseRefresh = () => { renderAll(); };
+  init();
 })();
-
 </script>
-
-<nav class="mob-nav" id="mobNav" role="tablist" aria-label="Mobile Studio Navigation">
-  <div class="mob-nav-inner">
-    <button type="button" role="tab" data-mview="write" aria-selected="true"><span class="m-ico">✍️</span><span>Write</span></button>
-    <button type="button" role="tab" data-mview="card" aria-selected="false"><span class="m-ico">🎨</span><span>Card</span></button>
-    <button type="button" role="tab" data-mview="invite" aria-selected="false"><span class="m-ico">💌</span><span>Invite</span></button>
-  </div>
-</nav>
-
 </body>
 </html>
